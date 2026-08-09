@@ -395,16 +395,5 @@ All department logins use password `1234`.
 
 ---
 
-## Authors
-
-**Amrita Vishwa Vidyapeetham — Semester 6 NLP Project**
-
----
-
-## License
-
-This project is licensed under the MIT License.
-
----
 
 *Made with heart for better citizen-government communication*
