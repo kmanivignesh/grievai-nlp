@@ -1,0 +1,84 @@
+1. Indian Railways — High Priority
+Train number 12627 has been delayed for more than 8 hours and passengers are stranded without food or water facilities at Chennai station. Immediate assistance is required.
+
+Expected:
+
+Department → Indian Railways
+Priority → High
+2. RBI — High Priority
+An unauthorized transaction of Rs. 45,000 was deducted from my bank account through UPI and the bank customer care is not responding. Please resolve urgently.
+
+Expected:
+
+Department → Reserve Bank of India
+Priority → High
+3. Delhi Police — Medium Priority
+There has been continuous illegal parking near our residential area causing traffic congestion during evening hours. Kindly take necessary action.
+
+Expected:
+
+Department → Delhi Police
+Priority → Medium
+4. Traffic Department — Medium Priority
+The traffic signal near Silk Board junction is not functioning properly for the past two days leading to severe traffic jams during peak hours.
+
+Expected:
+
+Department → Traffic Department
+Priority → Medium
+5. Ministry of Health — High Priority
+The government hospital in our locality does not have sufficient oxygen cylinders and emergency patients are suffering due to lack of medical facilities.
+
+Expected:
+
+Department → Ministry of Health
+Priority → High
+6. TRAI — Low Priority
+The mobile network connectivity in my area becomes weak during nighttime and internet speed is very slow compared to promised service quality.
+
+Expected:
+
+Department → TRAI
+Priority → Low or Medium
+7. Income Tax Department — Medium Priority
+My income tax refund has not been credited even after successful verification and multiple complaints through the portal.
+
+Expected:
+
+Department → Income Tax Department
+Priority → Medium
+8. Ministry of Housing — Medium Priority
+Garbage collection has not been done in our locality for the past week and drainage overflow is causing hygiene issues for residents.
+
+Expected:
+
+Department → Ministry of Housing and Urban Affairs
+Priority → Medium
+9. Railways — Low Priority
+The cleanliness inside sleeper coaches needs improvement as washrooms are not maintained properly during long-distance journeys.
+
+Expected:
+
+Department → Indian Railways
+Priority → Low
+10. RBI — Medium Priority
+The ATM machine near MG Road frequently runs out of cash and causes inconvenience to customers during weekends.
+
+Expected:
+
+Department → Reserve Bank of India
+Priority → Medium
+11. Delhi Police — High Priority
+There are repeated incidents of street harassment occurring near the metro station during late evenings and immediate police patrolling is required.
+
+Expected:
+
+Department → Delhi Police
+Priority → High
+12. TRAI — High Priority
+The telecom operator has completely blocked network access in our area for the past 24 hours affecting online classes and emergency communication.
+
+Expected:
+
+Department → TRAI
+Priority → High

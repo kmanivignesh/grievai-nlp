@@ -1,0 +1,95 @@
+﻿# ─────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ─────────────────────────────────────────
+# Virtual Environments
+# ─────────────────────────────────────────
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# ─────────────────────────────────────────
+# Jupyter Notebooks
+# ─────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ─────────────────────────────────────────
+# Data Files (Large CSVs — not tracked)
+# ─────────────────────────────────────────
+*.csv
+data/
+datasets/
+
+# ─────────────────────────────────────────
+# Model Weights (Large binary files)
+# Use Git LFS or cloud storage instead
+# ─────────────────────────────────────────
+Application/models/department_distilbert/*.bin
+Application/models/department_distilbert/*.safetensors
+Application/models/priority_distilbert/*.bin
+Application/models/priority_distilbert/*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# ─────────────────────────────────────────
+# SQLite Database
+# ─────────────────────────────────────────
+Application/database/complaints.db
+*.db
+*.sqlite
+
+# ─────────────────────────────────────────
+# Uploaded Files
+# ─────────────────────────────────────────
+Application/static/uploads/*
+!Application/static/uploads/.gitkeep
+
+# ─────────────────────────────────────────
+# Sensitive Files
+# ─────────────────────────────────────────
+passwords.txt
+*.secret
+.env
+secrets.json
+
+# ─────────────────────────────────────────
+# IDE / Editor
+# ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─────────────────────────────────────────
+# Logs & Results (optional to track)
+# ─────────────────────────────────────────
+results/
+logs/
+*.log
+graphs/
+
+# ─────────────────────────────────────────
+# Kaggle Config
+# ─────────────────────────────────────────
+kaggle.json
+.kaggle/

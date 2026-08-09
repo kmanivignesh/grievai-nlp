@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Department Dashboard — Manage and resolve citizen complaints routed to your department."/>
+  <title>{{ dept_display }} Dashboard — GrievAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+  <style>
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: white; border-right: 1px solid var(--border); min-height: 100vh; padding: 0; position: fixed; top: 0; left: 0; z-index: 200; box-shadow: 2px 0 20px rgba(14,165,233,0.06); display: flex; flex-direction: column; }
+    .sidebar-header { padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
+    .sidebar-body { padding: 1rem; flex: 1; overflow-y: auto; }
+    .sidebar-footer { padding: 1rem; border-top: 1px solid var(--border); }
+    .main-content { margin-left: 260px; flex: 1; background: var(--bg); min-height: 100vh; }
+    .topbar { background: white; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(14,165,233,0.06); }
+    .content-pad { padding: 2rem; }
+    .dept-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary-dark); padding: 0.35rem 0.875rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+    .table-wrap { background: white; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .table-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .empty-state { text-align: center; padding: 4rem 2rem; }
+    .empty-state i { font-size: 3rem; color: var(--border); margin-bottom: 1rem; display: block; }
+    .mobile-toggle { display: none; cursor: pointer; }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 150; }
+    @media (max-width: 992px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.show { display: block; }
+      .main-content { margin-left: 0; }
+      .mobile-toggle { display: block; }
+      .content-pad { padding: 1rem; }
+      .topbar { padding: 0.875rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="/" class="d-flex align-items-center gap-2 text-decoration-none">
+      <div class="navbar-brand-icon" style="width:34px;height:34px"><i class="fa-solid fa-brain" style="font-size:0.9rem"></i></div>
+      <span class="navbar-brand-text">GrievAI</span>
+    </a>
+  </div>
+
+  <div class="sidebar-body">
+    <!-- Department info -->
+    <div style="background:linear-gradient(135deg,var(--primary-light),var(--teal-light));border-radius:var(--radius-sm);padding:1rem;margin-bottom:1.25rem">
+      <div style="font-size:0.72rem;font-weight:600;color:var(--primary-dark);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem">Logged in as</div>
+      <div style="font-weight:700;font-size:0.9rem;color:var(--text)">{{ dept_display }}</div>
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px">{{ session.user }}</div>
+    </div>
+
+    <!-- Nav items -->
+    <div class="sidebar-nav-item active" onclick="showSection('overview')">
+      <i class="fa-solid fa-gauge"></i> Overview
+    </div>
+    <div class="sidebar-nav-item" onclick="showSection('complaints')">
+      <i class="fa-solid fa-list"></i> All Complaints
+    </div>
+    <div class="sidebar-nav-item" onclick="filterByStatus('Pending')">
+      <i class="fa-solid fa-clock"></i> Pending
+      <span class="ms-auto" style="background:var(--orange-light);color:var(--orange);padding:2px 8px;border-radius:50px;font-size:0.72rem;font-weight:700">{{ pending }}</span>
+    </div>
+    <div class="sidebar-nav-item" onclick="filterByStatus('In Progress')">
+      <i class="fa-solid fa-spinner"></i> In Progress
+      <span class="ms-auto" style="background:var(--primary-light);color:var(--primary);padding:2px 8px;border-radius:50px;font-size:0.72rem;font-weight:700">{{ in_progress }}</span>
+    </div>
+    <div class="sidebar-nav-item" onclick="filterByStatus('Solved')">
+      <i class="fa-solid fa-circle-check"></i> Solved
+      <span class="ms-auto" style="background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:50px;font-size:0.72rem;font-weight:700">{{ solved }}</span>
+    </div>
+    <div class="sidebar-nav-item" onclick="filterByPriority('High')">
+      <i class="fa-solid fa-circle-exclamation" style="color:var(--red)"></i> High Priority
+      <span class="ms-auto" style="background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:50px;font-size:0.72rem;font-weight:700">{{ high }}</span>
+    </div>
+    <div class="divider"></div>
+    <a href="/analytics" class="sidebar-nav-item text-decoration-none">
+      <i class="fa-solid fa-chart-line"></i> Analytics
+    </a>
+    <a href="/complaint" class="sidebar-nav-item text-decoration-none">
+      <i class="fa-solid fa-file-circle-plus"></i> Submit Complaint
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <a href="/logout" class="sidebar-nav-item text-decoration-none" style="color:var(--red)">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <div class="mobile-toggle" onclick="openSidebar()">
+        <i class="fa-solid fa-bars" style="font-size:1.2rem;color:var(--text-muted)"></i>
+      </div>
+      <div>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:700;margin:0;color:var(--text)">
+          {{ dept_display }}
+        </h1>
+        <div style="font-size:0.78rem;color:var(--text-muted)">Department Dashboard</div>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="dept-tag"><i class="fa-solid fa-building-columns"></i>{{ dept }}</div>
+      <a href="/logout" class="btn-action btn-pending" style="font-size:0.8rem">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <div class="content-pad">
+
+    <!-- Overview Section -->
+    <div id="section-overview">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h2 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.3rem;margin:0">Dashboard Overview</h2>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin:0">Real-time complaint statistics for {{ dept_display }}</p>
+        </div>
+        <button class="btn-primary-custom" style="padding:0.5rem 1.25rem;font-size:0.85rem" onclick="showSection('complaints')">
+          <i class="fa-solid fa-list me-1"></i>View All
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card blue">
+            <div class="stat-icon blue"><i class="fa-solid fa-inbox"></i></div>
+            <div class="stat-value">{{ total }}</div>
+            <div class="stat-label">Total Complaints</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card green">
+            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-value">{{ solved }}</div>
+            <div class="stat-label">Solved</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card orange">
+            <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-value">{{ pending }}</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card red">
+            <div class="stat-icon red"><i class="fa-solid fa-fire"></i></div>
+            <div class="stat-value">{{ high }}</div>
+            <div class="stat-label">High Priority</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent complaints preview -->
+      <div class="table-wrap">
+        <div class="table-header">
+          <div>
+            <h3 style="font-weight:700;font-size:1rem;margin:0">Recent Complaints</h3>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Last 5 complaints</div>
+          </div>
+          <button class="btn-outline-custom" style="padding:0.45rem 1rem;font-size:0.82rem" onclick="showSection('complaints')">
+            View All <i class="fa-solid fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table-custom" id="recentTable">
+            <thead>
+              <tr>
+                <th>Complaint ID</th>
+                <th>Description</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentBody">
+              {% for c in complaints[:5] %}
+              <tr>
+                <td style="font-weight:600;color:var(--primary);font-size:0.82rem">{{ c.complaint_id }}</td>
+                <td class="complaint-text-cell" title="{{ c.complaint_text }}">{{ c.complaint_text }}</td>
+                <td>
+                  <span class="badge-priority badge-{{ c.priority.lower() }}">
+                    <i class="fa-solid fa-circle" style="font-size:0.5rem"></i>
+                    {{ c.priority }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge-status badge-{{ c.status.lower().replace(' ','')|replace('inprogress','inprogress') }}">{{ c.status }}</span>
+                </td>
+                <td style="font-size:0.8rem;color:var(--text-muted)">{{ c.timestamp[:10] if c.timestamp else '—' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center" style="padding:2rem;color:var(--text-muted)">No complaints yet</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complaints Section -->
+    <div id="section-complaints" style="display:none">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h2 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.3rem;margin:0">Complaint Management</h2>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin:0">Manage and resolve citizen complaints</p>
+        </div>
+        <button class="btn-outline-custom" style="padding:0.45rem 1rem;font-size:0.82rem" onclick="clearFilters()">
+          <i class="fa-solid fa-rotate me-1"></i>Reset Filters
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <i class="fa-solid fa-filter" style="color:var(--text-muted)"></i>
+        <select class="filter-select" id="filterPriority" onchange="applyFilters()">
+          <option value="">All Priorities</option>
+          <option value="High">🔴 High</option>
+          <option value="Medium">🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+        <select class="filter-select" id="filterStatus" onchange="applyFilters()">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Solved">Solved</option>
+        </select>
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search by Complaint ID or text..." oninput="applyFilters()"/>
+        <div style="margin-left:auto;font-size:0.82rem;color:var(--text-muted)">
+          Showing <strong id="rowCount">{{ complaints|length }}</strong> complaints
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <div class="table-responsive">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>Complaint ID</th>
+                <th>Citizen</th>
+                <th>Description</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="complaintsBody">
+              {% for c in complaints %}
+              <tr data-priority="{{ c.priority }}" data-status="{{ c.status }}" data-id="{{ c.complaint_id }}" data-text="{{ c.complaint_text }}" data-cid="{{ c.complaint_id }}">
+                <td style="font-weight:600;color:var(--primary);font-size:0.82rem;white-space:nowrap">{{ c.complaint_id }}</td>
+                <td style="font-size:0.82rem;white-space:nowrap">{{ c.citizen_name }}</td>
+                <td class="complaint-text-cell" title="{{ c.complaint_text }}" onclick="showComplaintModal('{{ c.complaint_id }}','{{ c.citizen_name }}','{{ c.complaint_text | replace("'","\'") }}','{{ c.priority }}','{{ c.status }}','{{ c.timestamp }}','{{ c.location }}','{{ c.email }}')">
+                  {{ c.complaint_text }}
+                </td>
+                <td>
+                  <span class="badge-priority badge-{{ c.priority.lower() }}">
+                    <i class="fa-solid fa-circle" style="font-size:0.5rem"></i>
+                    {{ c.priority }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge-status badge-{{ c.status.lower().replace(' ','') }}" id="status-{{ c.complaint_id }}">{{ c.status }}</span>
+                </td>
+                <td style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap">{{ c.timestamp[:10] if c.timestamp else '—' }}</td>
+                <td>
+                  <div class="gap-actions">
+                    <button class="btn-action btn-solve" onclick="updateStatus('{{ c.complaint_id }}', 'Solved')" title="Mark Solved">
+                      <i class="fa-solid fa-check"></i>
+                    </button>
+                    <button class="btn-action btn-progress" onclick="updateStatus('{{ c.complaint_id }}', 'In Progress')" title="Mark In Progress">
+                      <i class="fa-solid fa-spinner"></i>
+                    </button>
+                    <button class="btn-action btn-pending" onclick="updateStatus('{{ c.complaint_id }}', 'Pending')" title="Mark Pending">
+                      <i class="fa-solid fa-clock"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="7" class="text-center" style="padding:3rem;color:var(--text-muted)">
+                <i class="fa-solid fa-inbox" style="font-size:2rem;display:block;margin-bottom:0.75rem;opacity:0.3"></i>
+                No complaints assigned to this department yet.
+              </td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Complaint Detail Modal -->
+<div class="modal fade" id="complaintModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:var(--radius);border:1px solid var(--border);overflow:hidden">
+      <div class="modal-header" style="background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:none">
+        <h5 class="modal-title"><i class="fa-solid fa-file-lines me-2"></i>Complaint Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Complaint ID</div>
+            <div class="complaint-id-display mt-1" id="modal-id"></div>
+          </div>
+          <div class="col-md-6">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Status</div>
+            <div class="mt-1" id="modal-status"></div>
+          </div>
+          <div class="col-md-6">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Citizen Name</div>
+            <div style="font-weight:600;margin-top:4px" id="modal-name"></div>
+          </div>
+          <div class="col-md-6">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Email</div>
+            <div style="margin-top:4px;font-size:0.875rem" id="modal-email"></div>
+          </div>
+          <div class="col-md-6">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Location</div>
+            <div style="margin-top:4px;font-size:0.875rem" id="modal-location"></div>
+          </div>
+          <div class="col-md-6">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Priority</div>
+            <div style="margin-top:4px" id="modal-priority"></div>
+          </div>
+          <div class="col-12">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem">Complaint Description</div>
+            <div style="background:#F8FAFC;border-radius:var(--radius-sm);padding:1rem;font-size:0.875rem;line-height:1.8;color:var(--text);border:1px solid var(--border)" id="modal-text"></div>
+          </div>
+          <div class="col-12">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">Update Status</div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn-action btn-solve" style="padding:0.5rem 1rem" onclick="updateStatusModal('Solved')">
+                <i class="fa-solid fa-check"></i> Mark Solved
+              </button>
+              <button class="btn-action btn-progress" style="padding:0.5rem 1rem" onclick="updateStatusModal('In Progress')">
+                <i class="fa-solid fa-spinner"></i> In Progress
+              </button>
+              <button class="btn-action btn-pending" style="padding:0.5rem 1rem" onclick="updateStatusModal('Pending')">
+                <i class="fa-solid fa-clock"></i> Mark Pending
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
