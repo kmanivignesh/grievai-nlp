@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Track your complaint status in real-time. Enter your Complaint ID to see updates and AI prediction results."/>
+  <title>Track Complaint — GrievAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+  <style>
+    .track-input-wrap { position: relative; }
+    .track-input-wrap input { padding-left: 3rem; padding-right: 8rem; font-family: 'Courier New', monospace; font-size: 1rem; }
+    .track-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.1rem; }
+    .track-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--primary), var(--teal)); border-radius: 2px; }
+    .timeline-item { position: relative; margin-bottom: 1.5rem; }
+    .timeline-dot { position: absolute; left: -2rem; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); border: 3px solid white; box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+    .timeline-dot.done { background: var(--green); box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
+    .timeline-dot.pending { background: #E2E8F0; border: 3px solid white; box-shadow: 0 0 0 3px rgba(226,232,240,0.5); }
+    .status-track-card { display: none; }
+    .status-track-card.show { display: block; animation: fadeInUp 0.5s ease both; }
+    .result-track-card { display: none; }
+    .result-track-card.show { display: block; animation: fadeInUp 0.5s ease both; }
+  </style>
+</head>
+<body class="gradient-bg">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <div class="navbar-brand-icon"><i class="fa-solid fa-brain"></i></div>
+      <span class="navbar-brand-text">GrievAI</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="/"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="/complaint"><i class="fa-solid fa-file-circle-plus me-1"></i>Complaint Portal</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="/analytics"><i class="fa-solid fa-chart-line me-1"></i>Analytics</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom active" href="/complaint_status"><i class="fa-solid fa-magnifying-glass me-1"></i>Track Complaint</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-nav-login" href="/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Department Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container text-center">
+    <h1><i class="fa-solid fa-magnifying-glass me-2"></i>Complaint Tracking Portal</h1>
+    <p>Enter your Complaint ID to view real-time status updates and AI prediction results.</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Search Card -->
+      <div class="form-card mb-4">
+        <h2 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.5rem">
+          <i class="fa-solid fa-search me-2" style="color:var(--primary)"></i>Track Your Complaint
+        </h2>
+        <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.5rem">Enter the Complaint ID you received after submission.</p>
+
+        <div class="track-input-wrap">
+          <i class="fa-solid fa-hashtag track-icon"></i>
+          <input type="text" id="complaintIdInput" class="form-control-custom"
+            placeholder="e.g. CMP2026-1042"
+            style="width:100%;font-size:1rem;padding:0.875rem 8rem 0.875rem 3rem"
+            onkeydown="if(event.key==='Enter') trackComplaint()"/>
+          <button class="btn-primary-custom track-btn" onclick="trackComplaint()" id="trackBtn" style="padding:0.5rem 1.25rem;font-size:0.85rem">
+            <i class="fa-solid fa-search me-1"></i>Track
+          </button>
+        </div>
+
+        <div style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted)">
+          <i class="fa-solid fa-circle-info me-1"></i>
+          Your Complaint ID was displayed after submission (format: CMP2026-XXXX)
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" style="display:none">
+        <div class="card-custom p-4 text-center">
+          <i class="fa-solid fa-circle-xmark" style="font-size:2.5rem;color:var(--red);margin-bottom:1rem;display:block"></i>
+          <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:0.5rem">Complaint Not Found</h3>
+          <p style="font-size:0.875rem;color:var(--text-muted)">No complaint found with that ID. Please check your Complaint ID and try again.</p>
+          <a href="/complaint" class="btn-primary-custom" style="margin-top:1rem">
+            <i class="fa-solid fa-file-circle-plus me-1"></i>Submit New Complaint
+          </a>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="status-track-card" id="trackResult">
+
+        <!-- Complaint Header -->
+        <div class="result-card mb-4">
+          <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
+            <div>
+              <div class="result-label"><i class="fa-solid fa-hashtag me-1"></i>Complaint ID</div>
+              <div class="complaint-id-display" id="tr-id">—</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.5rem" id="tr-date">—</div>
+            </div>
+            <div>
+              <div class="result-label">Current Status</div>
+              <div id="tr-status-badge" style="margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="card-custom p-3">
+              <div style="font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Citizen Name</div>
+              <div style="font-weight:700;font-size:0.95rem;margin-top:4px" id="tr-name">—</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card-custom p-3">
+              <div style="font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Location</div>
+              <div style="font-weight:600;font-size:0.875rem;margin-top:4px" id="tr-location">—</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="result-card p-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="result-icon" style="background:var(--primary-light);color:var(--primary);width:44px;height:44px;border-radius:10px;font-size:1.1rem">
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase">Department</div>
+                  <div style="font-weight:700;font-size:0.9rem;margin-top:2px" id="tr-dept">—</div>
+                  <div style="font-size:0.75rem;color:var(--primary)" id="tr-dept-conf">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="result-card p-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="result-icon" id="tr-prio-icon" style="background:var(--orange-light);color:var(--orange);width:44px;height:44px;border-radius:10px;font-size:1.1rem">
+                  <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase">Priority</div>
+                  <div style="margin-top:4px" id="tr-priority-badge">—</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px" id="tr-prio-conf">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaint Text -->
+        <div class="card-custom p-4 mb-4">
+          <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem">
+            <i class="fa-solid fa-message me-1"></i>Complaint Description
+          </div>
+          <div style="font-size:0.875rem;line-height:1.8;color:var(--text)" id="tr-text">—</div>
+        </div>
+
+        <!-- Status Timeline -->
+        <div class="card-custom p-4 mb-4">
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:1.5rem">
+            <i class="fa-solid fa-timeline me-2" style="color:var(--primary)"></i>Complaint Timeline
+          </div>
+          <div class="timeline" id="statusTimeline">
+            <!-- Built by JS -->
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="/complaint" class="btn-primary-custom">
+            <i class="fa-solid fa-file-circle-plus me-1"></i>Submit Another
+          </a>
+          <a href="/analytics" class="btn-outline-custom">
+            <i class="fa-solid fa-chart-pie me-1"></i>View Analytics
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sidebar Tips -->
+    <div class="col-lg-4 d-none d-lg-block">
+      <div class="card-custom p-4 mb-3">
+        <h5 style="font-weight:700;font-size:0.9rem;margin-bottom:1rem"><i class="fa-solid fa-lightbulb me-2" style="color:var(--orange)"></i>Status Guide</h5>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-start gap-3">
+            <span class="badge-status badge-pending" style="flex-shrink:0">Pending</span>
+            <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Complaint received and awaiting department review.</div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <span class="badge-status badge-inprogress" style="flex-shrink:0;white-space:nowrap">In Progress</span>
+            <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Department has started working on resolving the issue.</div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <span class="badge-status badge-solved" style="flex-shrink:0">Solved</span>
+            <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Issue has been addressed and resolved by the department.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-custom p-4">
+        <h5 style="font-weight:700;font-size:0.9rem;margin-bottom:1rem"><i class="fa-solid fa-circle-info me-2" style="color:var(--primary)"></i>Priority Guide</h5>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge-priority badge-high">🔴 High</span>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Urgent, safety-related issues</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge-priority badge-medium">🟡 Medium</span>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Important but non-critical</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge-priority badge-low">🟢 Low</span>
+            <span style="font-size:0.8rem;color:var(--text-muted)">General feedback and queries</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container text-center" style="padding:1.5rem 0">
+    <p style="font-size:0.8rem;margin:0;color:rgba(255,255,255,0.4)">© 2026 GrievAI — Public Complaint Categorization System</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/complaint_status.js') }}"></script>
+</body>
+</html>

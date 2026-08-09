@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Submit your public complaint. Our AI will instantly predict the responsible department and priority level using DistilBERT NLP."/>
+  <title>Submit Complaint — GrievAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+  <style>
+    .upload-zone {
+      border: 2px dashed #CBD5E1;
+      border-radius: var(--radius-sm);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #FAFCFF;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .upload-zone img { max-height: 160px; object-fit: cover; border-radius: 8px; }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg,var(--purple-light),var(--primary-light));
+      border: 1px solid rgba(139,92,246,0.2);
+      color: var(--purple);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .result-container { display: none; }
+    .result-container.show { display: block; animation: fadeInUp 0.6s ease both; }
+    .conf-bar-wrap { margin-top: 0.5rem; }
+    #analyzeBtn .spinner-border { display: none; }
+    #analyzeBtn.loading .spinner-border { display: inline-block; }
+    #analyzeBtn.loading .btn-text { display: none; }
+    .char-count { font-size: 0.78rem; color: var(--text-muted); text-align: right; margin-top: 4px; }
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeInUp 0.4s ease both; }
+  </style>
+</head>
+<body class="gradient-bg">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <div class="navbar-brand-icon"><i class="fa-solid fa-brain"></i></div>
+      <span class="navbar-brand-text">GrievAI</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="/"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom active" href="/complaint"><i class="fa-solid fa-file-circle-plus me-1"></i>Complaint Portal</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="/analytics"><i class="fa-solid fa-chart-line me-1"></i>Analytics</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="/complaint_status"><i class="fa-solid fa-magnifying-glass me-1"></i>Track Complaint</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-nav-login" href="/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Department Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner-ring"></div>
+  <div class="loading-text">Analyzing with AI models...</div>
+  <div style="font-size:0.8rem;color:var(--text-light);margin-top:0.5rem">Running DistilBERT inference</div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container text-center">
+    <h1><i class="fa-solid fa-file-circle-plus me-2"></i>Complaint Submission Portal</h1>
+    <p>Fill in the form below. Our AI will instantly classify your complaint and route it appropriately.</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-5 justify-content-center">
+
+    <!-- Form Column -->
+    <div class="col-lg-7">
+      <div class="form-card">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--teal));display:flex;align-items:center;justify-content:center;color:white">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <div>
+            <h2 style="font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:700;margin:0">Submit Your Complaint</h2>
+            <span class="ai-badge"><i class="fa-solid fa-brain"></i> AI-Powered Classification</span>
+          </div>
+        </div>
+
+        <form id="complaintForm" enctype="multipart/form-data">
+          <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-6">
+              <label class="form-label-custom" for="citizen_name"><i class="fa-solid fa-user me-1 text-muted"></i>Citizen Name <span class="text-danger">*</span></label>
+              <input type="text" id="citizen_name" name="citizen_name" class="form-control-custom" placeholder="Your full name" required/>
+            </div>
+            <!-- Email -->
+            <div class="col-md-6">
+              <label class="form-label-custom" for="email"><i class="fa-solid fa-envelope me-1 text-muted"></i>Email Address</label>
+              <input type="email" id="email" name="email" class="form-control-custom" placeholder="you@example.com"/>
+            </div>
+            <!-- Location -->
+            <div class="col-12">
+              <label class="form-label-custom" for="location"><i class="fa-solid fa-location-dot me-1 text-muted"></i>Location / City</label>
+              <input type="text" id="location" name="location" class="form-control-custom" placeholder="e.g., New Delhi, Mumbai, Chennai"/>
+            </div>
+            <!-- Complaint Text -->
+            <div class="col-12">
+              <label class="form-label-custom" for="complaint_text"><i class="fa-solid fa-message me-1 text-muted"></i>Complaint Description <span class="text-danger">*</span></label>
+              <textarea id="complaint_text" name="complaint_text" class="form-control-custom" style="min-height:180px" placeholder="Describe your complaint here in detail. The more details you provide, the more accurately our AI can classify and route your complaint..." required oninput="updateCharCount(this)"></textarea>
+              <div class="char-count"><span id="charCount">0</span> characters (minimum 20 recommended)</div>
+            </div>
+            <!-- Image Upload -->
+            <div class="col-12">
+              <label class="form-label-custom"><i class="fa-solid fa-image me-1 text-muted"></i>Supporting Evidence <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+              <div class="upload-zone" id="uploadZone" onclick="document.getElementById('image').click()">
+                <div id="uploadPlaceholder">
+                  <i class="fa-solid fa-cloud-arrow-up" style="font-size:2rem;color:var(--primary);margin-bottom:0.75rem;display:block"></i>
+                  <div style="font-weight:600;color:var(--text);margin-bottom:0.25rem">Click or drag to upload image</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted)">PNG, JPG, GIF, WebP — Max 10MB</div>
+                </div>
+                <div id="uploadPreview" style="display:none">
+                  <img id="previewImg" src="" alt="Preview"/>
+                  <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--text-muted)" id="fileName"></div>
+                </div>
+                <input type="file" id="image" name="image" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="mt-4">
+            <button type="submit" id="analyzeBtn" class="btn-primary-custom w-100 justify-content-center" style="font-size:1rem;padding:0.875rem">
+              <span class="btn-text"><i class="fa-solid fa-brain me-2"></i>Analyze & Submit Complaint</span>
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+              <span class="loading-label" style="display:none">AI Analyzing...</span>
+            </button>
+            <div style="text-align:center;margin-top:0.75rem;font-size:0.8rem;color:var(--text-muted)">
+              <i class="fa-solid fa-lock me-1"></i>Your complaint is securely processed and stored.
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Info + Result Column -->
+    <div class="col-lg-5">
+      <!-- Info card -->
+      <div class="card-custom p-4 mb-4" id="infoCard">
+        <h5 style="font-weight:700;margin-bottom:1rem;font-size:0.95rem"><i class="fa-solid fa-circle-info me-2" style="color:var(--primary)"></i>How AI Classification Works</h5>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="step-badge" style="flex-shrink:0">1</div>
+            <div>
+              <div style="font-weight:600;font-size:0.85rem">Department Prediction</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">DistilBERT analyzes complaint text and predicts the correct government department.</div>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-start">
+            <div class="step-badge" style="flex-shrink:0">2</div>
+            <div>
+              <div style="font-weight:600;font-size:0.85rem">Priority Assessment</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Separate NLP model classifies urgency as Low, Medium, or High priority.</div>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-start">
+            <div class="step-badge" style="flex-shrink:0">3</div>
+            <div>
+              <div style="font-weight:600;font-size:0.85rem">Auto-Routing</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">Complaint is assigned a unique ID and instantly routed to the department dashboard.</div>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:0.78rem;color:var(--text-muted)">
+          <i class="fa-solid fa-triangle-exclamation me-1" style="color:var(--orange)"></i>
+          For emergencies, please call <strong>112</strong> or visit your nearest government office directly.
+        </div>
+      </div>
+
+      <!-- AI Result Card (shown after submission) -->
+      <div class="result-container" id="resultContainer">
+        <!-- Complaint ID -->
+        <div class="result-card mb-3">
+          <div class="result-label"><i class="fa-solid fa-hashtag me-1"></i>Complaint ID</div>
+          <div class="complaint-id-display" id="resultId">—</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.5rem">Save this ID to track your complaint status.</div>
+          <a href="/complaint_status" id="trackLink" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;font-size:0.8rem;font-weight:600;color:var(--primary);text-decoration:none">
+            <i class="fa-solid fa-magnifying-glass"></i> Track this complaint
+          </a>
+        </div>
+
+        <!-- Department -->
+        <div class="result-card mb-3">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="result-icon" style="background:var(--primary-light);color:var(--primary)">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div>
+              <div class="result-label">Predicted Department</div>
+              <div class="result-value" id="resultDept">—</div>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:0.4rem">
+            Confidence Score: <span id="deptConfText" style="color:var(--primary)">—</span>
+          </div>
+          <div class="progress-custom">
+            <div class="progress-fill" id="deptConfBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="result-card mb-3">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="result-icon" id="prioIcon" style="background:var(--orange-light);color:var(--orange)">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <div>
+              <div class="result-label">Complaint Priority</div>
+              <div class="result-value d-flex align-items-center gap-2">
+                <span id="resultPriority">—</span>
+                <span id="priorityBadge" class="badge-priority">—</span>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:0.4rem">
+            Confidence Score: <span id="prioConfText" style="color:var(--orange)">—</span>
+          </div>
+          <div class="progress-custom">
+            <div class="progress-fill" id="prioConfBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="result-card">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="result-label"><i class="fa-solid fa-circle-check me-1"></i>Current Status</div>
+              <span class="badge-status badge-pending">Pending Review</span>
+            </div>
+            <div style="text-align:right">
+              <div class="result-label">Submitted</div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--text)" id="resultTime">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container text-center" style="padding:1.5rem 0">
+    <p style="font-size:0.8rem;margin:0;color:rgba(255,255,255,0.4)">© 2026 GrievAI — Public Complaint Categorization System</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/complaint.js') }}"></script>
+</body>
+</html>

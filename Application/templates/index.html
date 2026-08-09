@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="AI-Based Public Complaint Categorization and Priority Routing System — Transformer-powered intelligent complaint routing for smart governance."/>
+  <title>GrievAI — AI-Powered Public Complaint Management System</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+</head>
+<body class="gradient-bg">
+
+<!-- ── Navbar ── -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <div class="navbar-brand-icon">
+        <i class="fa-solid fa-brain"></i>
+      </div>
+      <span class="navbar-brand-text">GrievAI</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom active" href="/"><i class="fa-solid fa-house me-1"></i>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="/complaint"><i class="fa-solid fa-file-circle-plus me-1"></i>Complaint Portal</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="/analytics"><i class="fa-solid fa-chart-line me-1"></i>Analytics</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="/complaint_status"><i class="fa-solid fa-magnifying-glass me-1"></i>Track Complaint</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn-nav-login" href="/login"><i class="fa-solid fa-right-to-bracket me-1"></i>Department Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero-section">
+  <div class="container position-relative" style="z-index:2">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge animate-fade-up">
+          <i class="fa-solid fa-microchip"></i>
+          Transformer-Powered NLP Platform
+        </div>
+        <h1 class="hero-title">
+          AI-Based Public Complaint
+          <span class="gradient-text">Categorization & Priority</span>
+          Routing System
+        </h1>
+        <p class="hero-subtitle">
+          Transformer-powered intelligent complaint routing and management platform for smart governance. Leveraging DistilBERT to auto-classify complaints and prioritize citizen grievances instantly.
+        </p>
+        <div class="d-flex flex-wrap gap-3 animate-fade-up animate-delay-3">
+          <a href="/complaint" class="btn-primary-custom">
+            <i class="fa-solid fa-file-circle-plus"></i>
+            Submit Complaint
+          </a>
+          <a href="/analytics" class="btn-outline-custom">
+            <i class="fa-solid fa-chart-pie"></i>
+            View Analytics
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="d-flex gap-4 mt-4 animate-fade-up animate-delay-4">
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--primary)">8</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Departments</div>
+          </div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--teal)">AI</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Powered</div>
+          </div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--purple)">3</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Priority Levels</div>
+          </div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--orange)">Real-time</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Tracking</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 position-relative d-none d-lg-block">
+        <!-- Central illustration -->
+        <div class="position-relative" style="height:420px">
+          <!-- Main card -->
+          <div class="glass-card p-4 position-absolute" style="top:50%;left:50%;transform:translate(-50%,-50%);width:340px;z-index:3">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--teal));display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem">AI Analysis Complete</div>
+                <div style="font-size:0.78rem;color:var(--text-muted)">DistilBERT Model</div>
+              </div>
+              <span class="badge-priority badge-high ms-auto">High</span>
+            </div>
+            <div style="background:#F8FAFC;border-radius:10px;padding:0.875rem;margin-bottom:1rem;font-size:0.8rem;color:var(--text-muted);line-height:1.6">
+              "Train coach ceiling fan was broken for 3 days making passengers suffer..."
+            </div>
+            <div class="mb-2">
+              <div class="d-flex justify-content-between mb-1">
+                <span style="font-size:0.78rem;font-weight:600">Indian Railways</span>
+                <span style="font-size:0.78rem;color:var(--primary);font-weight:700">97.4%</span>
+              </div>
+              <div class="progress-custom"><div class="progress-fill" style="width:97%"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between mb-1">
+                <span style="font-size:0.78rem;font-weight:600">High Priority</span>
+                <span style="font-size:0.78rem;color:var(--red);font-weight:700">89.2%</span>
+              </div>
+              <div class="progress-custom"><div class="progress-fill high" style="width:89%"></div></div>
+            </div>
+          </div>
+
+          <!-- Floating cards -->
+          <div class="hero-float-card" style="top:8%;left:5%;animation-delay:0s">
+            <i class="fa-solid fa-train" style="color:var(--primary)"></i>
+            <div>
+              <div>Indian Railways</div>
+              <div style="font-weight:400;color:var(--text-muted);font-size:0.72rem">Department routed</div>
+            </div>
+          </div>
+
+          <div class="hero-float-card" style="bottom:10%;right:2%;animation-delay:2s">
+            <i class="fa-solid fa-shield-halved" style="color:var(--green)"></i>
+            <div>
+              <div>Complaint Tracked</div>
+              <div style="font-weight:400;color:var(--text-muted);font-size:0.72rem">Real-time updates</div>
+            </div>
+          </div>
+
+          <div class="hero-float-card" style="top:15%;right:0%;animation-delay:1s">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse-glow 2s infinite"></div>
+            <div>
+              <div>Live Monitoring</div>
+              <div style="font-weight:400;color:var(--text-muted);font-size:0.72rem">Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fa-solid fa-gears"></i> Workflow</div>
+      <h2 class="section-title">How GrievAI Works</h2>
+      <p class="section-subtitle">Three simple steps to intelligent complaint resolution powered by Transformer NLP.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4 animate-fade-up animate-delay-1">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+          <div class="d-flex align-items-center gap-2 justify-content-center mb-2">
+            <div class="step-badge">1</div>
+            <h3 class="feature-title mb-0">Submit Complaint</h3>
+          </div>
+          <p class="feature-desc">Citizens submit their grievances through the intuitive complaint portal with optional image evidence.</p>
+        </div>
+      </div>
+      <div class="col-md-4 animate-fade-up animate-delay-2">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="d-flex align-items-center gap-2 justify-content-center mb-2">
+            <div class="step-badge">2</div>
+            <h3 class="feature-title mb-0">AI Classification</h3>
+          </div>
+          <p class="feature-desc">DistilBERT transformer models instantly predict the responsible department and complaint priority with confidence scores.</p>
+        </div>
+      </div>
+      <div class="col-md-4 animate-fade-up animate-delay-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-paper-plane"></i></div>
+          <div class="d-flex align-items-center gap-2 justify-content-center mb-2">
+            <div class="step-badge">3</div>
+            <h3 class="feature-title mb-0">Routed & Resolved</h3>
+          </div>
+          <p class="feature-desc">Complaints are automatically routed to the correct department dashboard for prompt action and status tracking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<section class="section-pad" style="background:white">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fa-solid fa-star"></i> Features</div>
+      <h2 class="section-title">Intelligent Governance Platform</h2>
+      <p class="section-subtitle">A complete AI-powered ecosystem for complaint management and resolution.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-3 h-100" style="background:linear-gradient(135deg,#EFF6FF,#F0FDFA)">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:white;margin-bottom:1rem">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:0.5rem">DistilBERT NLP</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0">State-of-the-art transformer models classify complaints by department and priority in milliseconds.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-3 h-100" style="background:linear-gradient(135deg,#F0FDFA,#F5F3FF)">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--teal);display:flex;align-items:center;justify-content:center;color:white;margin-bottom:1rem">
+            <i class="fa-solid fa-route"></i>
+          </div>
+          <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:0.5rem">Smart Routing</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0">Automatically routes complaints to the correct government department dashboards for resolution.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-3 h-100" style="background:linear-gradient(135deg,#F5F3FF,#FFF7ED)">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--purple);display:flex;align-items:center;justify-content:center;color:white;margin-bottom:1rem">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:0.5rem">Live Analytics</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0">Interactive Chart.js dashboards providing real-time insights on complaint trends and resolution rates.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-3 h-100" style="background:linear-gradient(135deg,#FFF7ED,#EFF6FF)">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;margin-bottom:1rem">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+          </div>
+          <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:0.5rem">Real-time Tracking</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin:0">Citizens can track their complaint status in real-time from submission to resolution.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Departments ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><i class="fa-solid fa-building-columns"></i> Departments</div>
+      <h2 class="section-title">8 Government Departments</h2>
+      <p class="section-subtitle">Complaints are intelligently routed to one of 8 government departments based on content analysis.</p>
+    </div>
+
+    <div class="row g-3">
+      {% set depts = [
+        ("fa-train", "primary", "Indian Railways", "Railway services, ticketing, coach issues"),
+        ("fa-hospital", "teal", "Ministry of Health", "Healthcare, hospitals, medical services"),
+        ("fa-building-columns", "purple", "Reserve Bank of India", "Banking, loans, fraud, ATM issues"),
+        ("fa-shield-halved", "red", "Delhi Police", "Crime, theft, harassment, FIR"),
+        ("fa-car", "orange", "Traffic Department", "Traffic signals, accidents, licenses"),
+        ("fa-wifi", "green", "TRAI — Telecom", "Internet, mobile network, broadband"),
+        ("fa-file-invoice-dollar", "blue", "Income Tax Dept.", "Tax, ITR, GST, PAN card"),
+        ("fa-city", "indigo", "Ministry of Housing", "Housing, water, sanitation, electricity"),
+      ] %}
+      {% for icon, color, name, desc in depts %}
+      <div class="col-md-6 col-lg-3">
+        <div class="card-custom p-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="dept-icon" style="background:var(--{{ color }}-light,#EFF6FF);color:var(--{{ color }},var(--primary));">
+              <i class="fa-solid {{ icon }}"></i>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.85rem;color:var(--text)">{{ name }}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">{{ desc }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="card-custom p-5 text-center" style="background:linear-gradient(135deg,var(--primary),var(--teal));color:white;border:none">
+      <i class="fa-solid fa-bullhorn" style="font-size:2.5rem;margin-bottom:1rem;opacity:0.9"></i>
+      <h2 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.75rem;margin-bottom:0.75rem">Have a Complaint? We're Listening.</h2>
+      <p style="opacity:0.85;margin-bottom:2rem;font-size:1rem">Submit your grievance and let AI route it to the right department instantly.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="/complaint" style="background:white;color:var(--primary);padding:0.75rem 2rem;border-radius:50px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,0.15)">
+          <i class="fa-solid fa-file-circle-plus"></i> Submit Complaint
+        </a>
+        <a href="/complaint_status" style="background:rgba(255,255,255,0.15);color:white;padding:0.75rem 2rem;border-radius:50px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,0.4)">
+          <i class="fa-solid fa-magnifying-glass"></i> Track Complaint
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="footer-brand d-flex align-items-center gap-2 mb-2">
+          <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--teal));display:flex;align-items:center;justify-content:center;color:white;font-size:0.85rem">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          GrievAI
+        </div>
+        <p style="font-size:0.83rem;color:rgba(255,255,255,0.55);line-height:1.7">AI-powered public grievance management platform for smart governance using Transformer-based NLP.</p>
+      </div>
+      <div class="col-md-2">
+        <div style="font-weight:600;color:white;margin-bottom:1rem;font-size:0.9rem">Platform</div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.5rem">
+          <li><a href="/complaint" style="font-size:0.83rem">Submit Complaint</a></li>
+          <li><a href="/analytics" style="font-size:0.83rem">Analytics</a></li>
+          <li><a href="/complaint_status" style="font-size:0.83rem">Track Complaint</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <div style="font-weight:600;color:white;margin-bottom:1rem;font-size:0.9rem">Departments</div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.5rem">
+          <li><a href="/login" style="font-size:0.83rem">Department Login</a></li>
+          <li><a href="/dashboard" style="font-size:0.83rem">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <div style="font-weight:600;color:white;margin-bottom:1rem;font-size:0.9rem">Technology</div>
+        <div class="d-flex flex-wrap gap-2">
+          {% for tech in ["DistilBERT", "Flask", "SQLite", "Chart.js", "Bootstrap 5", "Python"] %}
+          <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);padding:0.25rem 0.7rem;border-radius:50px;font-size:0.75rem;font-weight:600">{{ tech }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="divider" style="background:rgba(255,255,255,0.1)"></div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <p style="font-size:0.8rem;margin:0;color:rgba(255,255,255,0.4)">© 2026 GrievAI — Public Complaint Categorization System</p>
+      <div style="display:flex;gap:12px">
+        <i class="fa-brands fa-github" style="color:rgba(255,255,255,0.4);cursor:pointer;transition:var(--transition)" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"></i>
+        <i class="fa-brands fa-twitter" style="color:rgba(255,255,255,0.4);cursor:pointer;transition:var(--transition)" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Animate progress bars on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0';
+      setTimeout(() => { bar.style.width = w; }, 400);
+    });
+  });
+</script>
+</body>
+</html>

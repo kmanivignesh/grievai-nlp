@@ -86,3 +86,12 @@ temp/
 # ─── HuggingFace Cache ──────────────────────────────────────
 .cache/
 transformers_cache/
+
+# ─── Application (Flask Web App) ────────────────────────────
+Application/passwords.txt
+Application/database/*.db
+Application/static/uploads/
+Application/models/**/*.safetensors
+Application/models/**/*.bin
+Application/models/**/tokenizer.json
+Application/models/**/training_args.bin

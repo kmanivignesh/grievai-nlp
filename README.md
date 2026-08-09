@@ -122,6 +122,29 @@ The dataset consists of **50,000 public complaints** sourced from Indian governm
 ├── 📁 results_demo/                       # Quick-demo model comparison
 ├── 📁 graphs/                             # EDA plots (distribution, length, etc.)
 │
+├── 📁 NLP_codes/                          # Additional & exploratory notebooks
+│   ├── 📓 analytics_priority.ipynb
+│   ├── 📓 data_analytics.ipynb
+│   ├── 📓 final_preprocess.ipynb
+│   ├── 📓 nlp-priority-transformers_bert_distillbert.ipynb
+│   ├── 📓 nlp-transformer-department_bert_distillbert.ipynb
+│   ├── 📓 robert-department.ipynb
+│   ├── 📓 robert-priority-2.ipynb
+│   ├── 📓 traditional_nlp.ipynb
+│   └── 📓 traditional_nlp_priority.ipynb
+│
+├── 📁 Application/                        # Flask web app (GrievAI)
+│   ├── 🐍 app.py                          # Main Flask application
+│   ├── 🐍 test_grievai.py                 # Test suite
+│   ├── 📄 testcase.txt                    # Test cases
+│   ├── 📄 requirements.txt               # App-specific dependencies
+│   ├── 📁 templates/                      # HTML templates (index, login, dashboard…)
+│   ├── 📁 static/css/ & js/              # Frontend assets
+│   ├── 📁 database/init_db.py            # DB initialization script
+│   └── 📁 models/                         # Model configs (weights gitignored – see below)
+│       ├── 📁 department_distilbert/      # config.json, tokenizer_config.json
+│       └── 📁 priority_distilbert/        # config.json, tokenizer_config.json
+│
 ├── 📄 preprocessing_eda_summary.txt       # EDA statistics summary
 ├── 📄 requirements.txt
 └── 📄 .gitignore
@@ -134,7 +157,7 @@ The dataset consists of **50,000 public complaints** sourced from Indian governm
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/nlp-public-complaints.git
+git clone https://github.com/kmvig/nlp-public-complaints.git
 cd nlp-public-complaints
 ```
 
@@ -190,6 +213,45 @@ Transformers/Department/nlp-transformer-department.ipynb
 Transformers/Priority/nlp-priority-transformers.ipynb
 ```
 
+### 6. Run the Flask Web App (GrievAI)
+
+The `Application/` folder contains a full Flask web application for real-time complaint classification.
+
+> ⚠️ **Model weights are not included in this repo** (each ~256MB). You need to download or train the DistilBERT models and place them at:
+> ```
+> Application/models/department_distilbert/   ← add model.safetensors + tokenizer.json
+> Application/models/priority_distilbert/     ← add model.safetensors + tokenizer.json
+> ```
+> The `config.json` and `tokenizer_config.json` files are already included.
+
+**Steps to run:**
+```bash
+# Install app dependencies
+cd Application
+pip install -r requirements.txt
+
+# Initialize the database
+python database/init_db.py
+
+# Start the Flask server
+python app.py
+```
+
+Then open `http://localhost:5000` in your browser.
+
+**Demo credentials** (all departments share the same password):
+
+| Username | Department |
+|---|---|
+| `railways` | Indian Railways |
+| `health` | Ministry of Health |
+| `rbi` | Reserve Bank of India |
+| `police` | Delhi Police |
+| `traffic` | Traffic Department |
+| `trai` | TRAI |
+| `incometax` | Income Tax |
+| `housing` | Ministry of Housing |
+
 ---
 
 ## 🛠️ Tech Stack
@@ -202,6 +264,7 @@ Transformers/Priority/nlp-priority-transformers.ipynb
 | **Models** | `bert-base-uncased`, `distilbert-base-uncased`, `roberta-base` |
 | **NLP** | `nltk`, `regex` |
 | **Visualization** | `matplotlib`, `seaborn` |
+| **Web App** | `Flask`, `SQLite` |
 | **Environment** | `Jupyter Notebook` |
 
 ---
