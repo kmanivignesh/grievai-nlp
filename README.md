@@ -78,45 +78,48 @@ The dataset consists of **50,000 public complaints** sourced from Indian governm
 
 ```
 📦 NLP-Public-Complaints/
-├── 📓 data.ipynb                          # Data loading & initial exploration
-├── 📓 preprocess.ipynb                    # Text preprocessing pipeline
-├── 📓 final_preprocess.ipynb              # Final preprocessing with feature engineering
-├── 📓 preprocess_priority.ipynb           # Priority-specific preprocessing
-├── 📓 analytics_priority.ipynb            # Priority task EDA
-├── 📓 data_analytics.ipynb                # Full EDA with visualizations
-├── 📓 noise.ipynb                         # Noise injection & robustness experiments
-├── 📓 traditional_nlp.ipynb               # Traditional ML – Department classification
+├── 📓 data_loading.ipynb                  # Data loading & initial exploration
+├── 📓 preprocessing.ipynb                 # Text preprocessing pipeline
+├── 📓 preprocessing_final.ipynb           # Final preprocessing with feature engineering
+├── 📓 preprocessing_priority.ipynb        # Priority-specific preprocessing
+├── 📓 eda_priority.ipynb                  # Priority task EDA
+├── 📓 eda_department.ipynb                # Full EDA with visualizations
+├── 📓 noise_analysis.ipynb                # Noise injection & robustness experiments
+├── 📓 traditional_nlp_department.ipynb    # Traditional ML – Department classification
 ├── 📓 traditional_nlp_priority.ipynb      # Traditional ML – Priority classification
 │
 ├── 📁 Transformers/
-│   ├── 📁 Department/
-│   │   ├── 📓 nlp-transformer-department.ipynb   # BERT & DistilBERT – Department
-│   │   ├── 📓 robert-department.ipynb             # RoBERTa – Department
+│   ├── 📁 department/
+│   │   ├── 📓 transformers_department.ipynb       # BERT & DistilBERT – Department
+│   │   ├── 📓 roberta_department.ipynb            # RoBERTa – Department
 │   │   ├── 📊 final_results.csv
-│   │   ├── 📈 BERT_accuracy_curve.png
-│   │   ├── 📈 DistilBERT_accuracy_curve.png
+│   │   ├── 📈 bert_accuracy_curve.png
+│   │   ├── 📈 distilbert_accuracy_curve.png
 │   │   ├── 📈 accuracy_comparison.png
 │   │   ├── 📈 f1_comparison.png
 │   │   ├── 📈 training_time.png
-│   │   ├── 📁 cf/                                 # Confusion matrices
-│   │   └── 📁 Robert/                             # RoBERTa results
+│   │   ├── 📁 confusion_matrices/                 # bert_cm.png, distilbert_cm.png
+│   │   ├── 📁 distilbert/                         # DistilBERT config
+│   │   └── 📁 roberta/                            # RoBERTa curves & confusion matrix
 │   │
-│   └── 📁 Priority/
-│       ├── 📓 nlp-priority-transformers.ipynb     # BERT & DistilBERT – Priority
+│   └── 📁 priority/
+│       ├── 📓 transformers_priority.ipynb         # BERT & DistilBERT – Priority
+│       ├── 📓 roberta_priority.ipynb              # RoBERTa – Priority
 │       ├── 📊 final_results.csv
-│       ├── 📈 BERT_accuracy_curve.png
-│       ├── 📈 DistilBERT_accuracy_curve.png
+│       ├── 📈 bert_accuracy_curve.png
+│       ├── 📈 distilbert_accuracy_curve.png
 │       ├── 📈 accuracy_comparison.png
 │       ├── 📈 f1_comparison.png
 │       ├── 📈 training_time.png
-│       └── 📁 Robert/                             # RoBERTa priority results
+│       ├── 📁 distilbert/                         # Saved model config
+│       └── 📁 roberta/                            # RoBERTa priority results
 │
 ├── 📁 data/                               # (gitignored – see Setup)
 ├── 📁 results/
 │   ├── 📁 traditional_nlp/               # Traditional ML department results
 │   └── 📁 priority_traditional_nlp/      # Traditional ML priority results
 │
-├── 📁 demo_results/                       # Quick-demo model comparison
+├── 📁 results_demo/                       # Quick-demo model comparison
 ├── 📁 graphs/                             # EDA plots (distribution, length, etc.)
 │
 ├── 📄 preprocessing_eda_summary.txt       # EDA statistics summary
