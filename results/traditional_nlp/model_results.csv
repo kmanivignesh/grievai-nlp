@@ -1,0 +1,5 @@
+Model,Validation Accuracy,Test Accuracy,Training Time (s)
+Logistic Regression,0.9777,0.9779,0.71
+Naive Bayes,0.9777,0.9778,0.08
+Linear SVM,0.9777,0.9779,2.27
+Random Forest,0.9543,0.9528,4.88

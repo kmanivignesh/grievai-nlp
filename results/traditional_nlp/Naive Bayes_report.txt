@@ -1,0 +1,14 @@
+                precision    recall  f1-score   support
+
+   DelhiPolice       0.98      0.98      0.98       898
+IncomeTaxIndia       0.98      0.97      0.97       748
+   MoHFW_INDIA       0.97      0.98      0.98      1049
+   MoHUA_India       0.98      0.97      0.97       609
+           RBI       0.97      0.98      0.97      1046
+  RailMinIndia       0.98      0.99      0.98      1336
+      TRAI_Ind       0.98      0.98      0.98       897
+    dtptraffic       0.98      0.98      0.98       899
+
+      accuracy                           0.98      7482
+     macro avg       0.98      0.98      0.98      7482
+  weighted avg       0.98      0.98      0.98      7482

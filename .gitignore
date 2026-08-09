@@ -1,0 +1,88 @@
+# ============================================================
+# NLP Project – Public Complaints Classification
+# .gitignore
+# ============================================================
+
+# ─── Large Raw / Source Datasets ────────────────────────────
+public_complaints_50k_final.csv
+public_complaints_complex.csv
+public_complaints_noisy.csv
+public_complaints_priority_updated.csv
+
+# ─── Zip Archives ───────────────────────────────────────────
+*.zip
+
+# ─── Processed / Split Dataset CSVs (too large for GitHub) ──
+data/train_preprocessed.csv
+data/test_preprocessed.csv
+data/val_preprocessed.csv
+
+data/traditional_nlp/train.csv
+data/traditional_nlp/test.csv
+data/traditional_nlp/val.csv
+
+data/transformers/train.csv
+data/transformers/test.csv
+data/transformers/val.csv
+
+data/priority/traditional_nlp/train.csv
+data/priority/traditional_nlp/test.csv
+data/priority/traditional_nlp/val.csv
+
+data/priority/transformers/train.csv
+data/priority/transformers/test.csv
+data/priority/transformers/val.csv
+
+# ─── Saved Model Weights (too large; download from HuggingFace) ─
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# But keep small config files
+!config.json
+!tokenizer_config.json
+
+# ─── Tokenizer large files ───────────────────────────────────
+tokenizer.json
+training_args.bin
+
+# ─── Jupyter Notebook Checkpoints ───────────────────────────
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ─── Python Artifacts ───────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ─── Virtual Environments ───────────────────────────────────
+venv/
+env/
+.env
+.venv/
+ENV/
+
+# ─── IDE / Editor ───────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Logs & Temp Files ──────────────────────────────────────
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ─── HuggingFace Cache ──────────────────────────────────────
+.cache/
+transformers_cache/

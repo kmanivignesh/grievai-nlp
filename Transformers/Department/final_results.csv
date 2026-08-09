@@ -1,0 +1,3 @@
+Model,Validation Accuracy,Accuracy,Precision,Recall,F1 Score,Training Time (s)
+DistilBERT,0.9774,0.9778,0.9778,0.9778,0.9778,681.92
+BERT,0.9775,0.9777,0.9777,0.9777,0.9777,1327.04

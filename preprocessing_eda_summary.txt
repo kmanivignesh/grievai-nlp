@@ -1,0 +1,74 @@
+=== PRE-PROCESSING EDA SUMMARY ===
+
+Total rows: 50000
+Total columns: 11
+Missing values:
+id                    0
+complaint_text        0
+class                 0
+sub_category          0
+department            0
+priority              0
+priority_label        0
+raw_text_len          0
+has_any_mention       0
+mention_count         0
+has_correct_handle    0
+dtype: int64
+
+Duplicate complaint_text: 95
+
+Department distribution:
+department
+RailMinIndia      9000
+MoHFW_INDIA       7000
+RBI               7000
+DelhiPolice       6000
+dtptraffic        6000
+TRAI_Ind          6000
+IncomeTaxIndia    5000
+MoHUA_India       4000
+Name: count, dtype: int64
+
+Priority distribution:
+priority
+0    27704
+1    12149
+2     7335
+3     2812
+Name: count, dtype: int64
+
+Class distribution:
+class
+0    25286
+1    24714
+Name: count, dtype: int64
+
+Top 10 sub-categories:
+sub_category
+General Inquiry       6413
+Policy Query          6343
+Appreciation          6265
+Awareness             6265
+Encroachment           688
+Illegal Parking        434
+Pothole                428
+No Footpath            426
+Ticket Fraud           425
+Signal Not Working     422
+Name: count, dtype: int64
+
+Raw text length stats:
+count    50000.000000
+mean       241.633080
+std         32.162941
+min        167.000000
+25%        217.000000
+50%        238.000000
+75%        262.000000
+max        378.000000
+Name: raw_text_len, dtype: float64
+
+Mention stats: % with any mention = 100.00%
+% with correct handle = 92.11%
+Mean mentions per text: 1.06
