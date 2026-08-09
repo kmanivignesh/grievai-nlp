@@ -89,12 +89,12 @@ The dataset consists of **50,000 public complaints** sourced from Indian governm
 ├── 📓 traditional_nlp_priority.ipynb      # Traditional ML – Priority classification
 │
 ├── 📁 Transformers/
-│   ├── 📁 department/
+│   ├── 📁 Department/
 │   │   ├── 📓 transformers_department.ipynb       # BERT & DistilBERT – Department
 │   │   ├── 📓 roberta_department.ipynb            # RoBERTa – Department
 │   │   ├── 📊 final_results.csv
-│   │   ├── 📈 bert_accuracy_curve.png
-│   │   ├── 📈 distilbert_accuracy_curve.png
+│   │   ├── 📈 BERT_accuracy_curve.png
+│   │   ├── 📈 DistilBERT_accuracy_curve.png
 │   │   ├── 📈 accuracy_comparison.png
 │   │   ├── 📈 f1_comparison.png
 │   │   ├── 📈 training_time.png
@@ -102,12 +102,12 @@ The dataset consists of **50,000 public complaints** sourced from Indian governm
 │   │   ├── 📁 distilbert/                         # DistilBERT config
 │   │   └── 📁 roberta/                            # RoBERTa curves & confusion matrix
 │   │
-│   └── 📁 priority/
+│   └── 📁 Priority/
 │       ├── 📓 transformers_priority.ipynb         # BERT & DistilBERT – Priority
 │       ├── 📓 roberta_priority.ipynb              # RoBERTa – Priority
 │       ├── 📊 final_results.csv
-│       ├── 📈 bert_accuracy_curve.png
-│       ├── 📈 distilbert_accuracy_curve.png
+│       ├── 📈 BERT_accuracy_curve.png
+│       ├── 📈 DistilBERT_accuracy_curve.png
 │       ├── 📈 accuracy_comparison.png
 │       ├── 📈 f1_comparison.png
 │       ├── 📈 training_time.png
@@ -209,8 +209,8 @@ traditional_nlp_priority.ipynb – Priority classification
 
 **Transformers (GPU recommended):**
 ```
-Transformers/Department/nlp-transformer-department.ipynb
-Transformers/Priority/nlp-priority-transformers.ipynb
+Transformers/Department/transformers_department.ipynb
+Transformers/Priority/transformers_priority.ipynb
 ```
 
 ### 6. Run the Flask Web App (GrievAI)
@@ -271,7 +271,7 @@ Then open `http://localhost:5000` in your browser.
 
 ## 📈 Key Visualizations
 
-All graphs are saved under `graphs/`, `results/`, `demo_results/`, and `Transformers/*/`:
+All graphs are saved under `graphs/`, `results/`, `results_demo/`, and `Transformers/*/`:
 
 - Class / Department / Priority distribution plots
 - Training & validation accuracy curves per model
