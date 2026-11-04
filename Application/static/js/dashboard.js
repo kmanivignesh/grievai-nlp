@@ -187,3 +187,115 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(step);
   });
 });
+
+// ── RAG AI Draft Response ─────────────────────────────────────────────────────
+
+function ragSetState(state) {
+  document.getElementById('rag-loading').style.display     = state === 'loading'     ? 'block' : 'none';
+  document.getElementById('rag-output').style.display      = state === 'output'      ? 'block' : 'none';
+  document.getElementById('rag-error').style.display       = state === 'error'       ? 'block' : 'none';
+  document.getElementById('rag-placeholder').style.display = state === 'placeholder' ? 'block' : 'none';
+}
+
+const PROVIDER_LABELS = {
+  gemini   : { label: 'Gemini',        color: '#4285F4' },
+  groq     : { label: 'Groq · Llama',  color: '#F55036' },
+  openai   : { label: 'GPT-3.5',       color: '#10a37f' },
+  template : { label: 'Template',      color: '#64748b' },
+};
+
+const SOURCE_ICONS = {
+  'policy.txt'              : 'fa-file-lines',
+  'faq.txt'                 : 'fa-circle-question',
+  'resolution_templates.txt': 'fa-file-contract',
+  'resolved_cases.txt'      : 'fa-folder-open',
+};
+
+async function generateRagDraft() {
+  if (!currentModalId) return;
+
+  const btn = document.getElementById('rag-generate-btn');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Generating...'; }
+
+  ragSetState('loading');
+
+  try {
+    const res  = await fetch('/rag_assist', {
+      method : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify({ complaint_id: currentModalId }),
+    });
+    const data = await res.json();
+
+    if (!res.ok || data.error) {
+      document.getElementById('rag-error-text').textContent = data.error || 'Unknown error';
+      ragSetState('error');
+      return;
+    }
+
+    // ── Populate draft text ──
+    document.getElementById('rag-draft-text').value = data.draft || '';
+
+    // ── Provider badge ──
+    const provInfo = PROVIDER_LABELS[data.provider] || { label: data.provider, color: '#64748b' };
+    const badge    = document.getElementById('rag-provider-badge');
+    if (badge) {
+      badge.textContent   = provInfo.label;
+      badge.style.background = provInfo.color + '33';
+      badge.style.color      = 'white';
+    }
+
+    // ── Faithfulness banner ──
+    const faithBanner = document.getElementById('rag-faith-banner');
+    if (faithBanner) {
+      if (data.faithfulness_ok) {
+        faithBanner.style.display    = 'none';
+      } else {
+        faithBanner.style.display    = 'flex';
+        faithBanner.style.gap        = '0.5rem';
+        faithBanner.style.alignItems = 'center';
+        faithBanner.style.background = '#FEF3C7';
+        faithBanner.style.color      = '#92400E';
+        faithBanner.style.border     = '1px solid #FDE68A';
+        faithBanner.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${data.faithfulness_note}`;
+      }
+    }
+
+    // ── Sources used ──
+    const sourcesEl = document.getElementById('rag-sources');
+    if (sourcesEl) {
+      sourcesEl.innerHTML = '<span style="font-size:0.75rem;color:var(--text-muted);font-weight:600">Sources:</span>';
+      (data.sources_used || []).forEach(src => {
+        const icon = SOURCE_ICONS[src] || 'fa-file';
+        const chip = document.createElement('span');
+        chip.style.cssText = 'background:#EFF6FF;color:#1D4ED8;padding:2px 10px;border-radius:50px;font-size:0.72rem;font-weight:600;display:inline-flex;align-items:center;gap:4px';
+        chip.innerHTML = `<i class="fa-solid ${icon}" style="font-size:0.65rem"></i> ${src.replace('.txt','')}`;
+        sourcesEl.appendChild(chip);
+      });
+    }
+
+    // ── Similar cases ──
+    const similarSection = document.getElementById('rag-similar-section');
+    const similarList    = document.getElementById('rag-similar-list');
+    if (data.similar_cases && data.similar_cases.length > 0 && similarList && similarSection) {
+      similarSection.style.display = 'block';
+      similarList.innerHTML = data.similar_cases.map(c => `
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.6rem 0.875rem;margin-bottom:0.5rem;font-size:0.8rem">
+          <span style="background:#DCFCE7;color:#166534;padding:1px 7px;border-radius:50px;font-size:0.7rem;font-weight:600;margin-right:6px">${c.similarity_pct}</span>
+          ${c.text.substring(0, 150)}...
+        </div>
+      `).join('');
+    } else if (similarSection) {
+      similarSection.style.display = 'none';
+    }
+
+    ragSetState('output');
+    showToast('AI draft generated successfully', 'success');
+
+  } catch (err) {
+    document.getElementById('rag-error-text').textContent = 'Network error: ' + err.message;
+    ragSetState('error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-bolt me-1"></i>Regenerate'; }
+  }
+}

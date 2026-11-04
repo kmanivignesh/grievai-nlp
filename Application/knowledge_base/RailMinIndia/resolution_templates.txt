@@ -1,0 +1,86 @@
+INDIAN RAILWAYS — STANDARD RESOLUTION RESPONSE TEMPLATES
+==========================================================
+
+TEMPLATE 1: Ticket Refund Acknowledgement
+-------------------------------------------
+Dear [Citizen Name],
+
+Thank you for reaching out to Indian Railways regarding your refund request for PNR [PNR Number].
+
+We have registered your complaint (ID: [Complaint ID]) and escalated it to our ticketing team.
+As per our refund policy, cancellations made [X hours] before departure are eligible for a
+[X%] refund. The amount will be credited to your original payment source within 7–10 working days.
+
+If you do not receive the refund within this timeframe, please contact IRCTC at 0755-6610661
+or reply to this message with your bank transaction reference number.
+
+We apologize for any inconvenience caused.
+
+Indian Railways Grievance Cell
+
+---
+
+TEMPLATE 2: Train Delay Response
+----------------------------------
+Dear [Citizen Name],
+
+We acknowledge your complaint (ID: [Complaint ID]) regarding the delay of Train No. [Train Number]
+on [Date].
+
+We sincerely regret the inconvenience caused. The delay occurred due to [reason if known /
+operational reasons]. As per Railway policy, if your train was delayed by more than 3 hours
+and you chose not to travel, you are eligible for a full refund by filing a TDR at irctc.co.in
+within 72 hours of scheduled departure.
+
+We are continuously working to improve punctuality across our network.
+
+Indian Railways Grievance Cell
+
+---
+
+TEMPLATE 3: Food Quality Complaint
+-------------------------------------
+Dear [Citizen Name],
+
+We have received your complaint (ID: [Complaint ID]) regarding food quality on [Train Name/Number].
+
+This has been flagged to the IRCTC Catering Services team and the On-Board Supervisor.
+Action will be taken against the vendor if the complaint is substantiated. If you were charged
+for substandard food, a refund will be processed upon verification within 7 working days.
+
+We maintain strict quality standards for catering and take such complaints seriously.
+
+Indian Railways Grievance Cell
+
+---
+
+TEMPLATE 4: Staff Misbehaviour
+--------------------------------
+Dear [Citizen Name],
+
+We take complaints of staff misconduct very seriously. Your complaint (ID: [Complaint ID])
+regarding [Staff Name/Badge No.] has been referred to the concerned Divisional Railway Manager
+for inquiry.
+
+The matter will be investigated within 30 days and appropriate disciplinary action taken if
+the complaint is substantiated. You will be notified of the outcome.
+
+We apologize for the experience and assure you that such behaviour is not tolerated.
+
+Indian Railways Grievance Cell
+
+---
+
+TEMPLATE 5: Security / Safety Escalation
+------------------------------------------
+Dear [Citizen Name],
+
+Your complaint (ID: [Complaint ID]) regarding a security / safety concern has been treated
+as HIGH PRIORITY and immediately escalated to the Railway Protection Force (RPF).
+
+RPF has been directed to investigate within 24 hours. You may also reach RPF directly
+at helpline 182 for urgent safety matters.
+
+Please keep your complaint ID for follow-up. We are committed to your safety.
+
+Indian Railways Grievance Cell

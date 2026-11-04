@@ -10,6 +10,21 @@ from flask import (
 from werkzeug.utils import secure_filename
 from database.init_db import init_db, get_db
 
+# ── RAG imports (graceful fallback if not yet built) ──────────────────────────
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("HF_DATASETS_OFFLINE",  "1")
+
+RAG_AVAILABLE = False
+try:
+    from rag.generator import draft_response as rag_draft, _load_env as _rag_load_env
+    _rag_load_env()
+    RAG_AVAILABLE = True
+    print("[INFO] RAG generation module loaded.")
+except Exception as _e:
+    print(f"[WARN] RAG module not available: {_e}")
+
 # ─────────────────────────────────────────────
 #  App setup
 # ─────────────────────────────────────────────
@@ -454,6 +469,501 @@ def dashboard():
         in_progress=inprog, high=high,
         complaints=[dict(r) for r in rows],
     )
+
+
+# ─────────────────────────────────────────────
+#  Citizen Chatbot
+# ─────────────────────────────────────────────
+@app.route("/chat", methods=["POST"])
+def chat():
+    """
+    Citizen-facing chatbot endpoint with improved context awareness.
+
+    Intent routing:
+      - "track complaint" / complaint ID mentioned → query SQLite
+      - policy questions → RAG over policy docs
+      - follow-up questions → context-aware responses
+      - greetings/help → friendly fallback
+
+    Request JSON:  { "message": "...", "context": {...} (optional) }
+    Response JSON: { "reply": "...", "intent": "track|policy|followup|fallback", "sources": [...] }
+    """
+    data    = request.json or {}
+    message = data.get("message", "").strip()
+    context = data.get("context", {})  # Previous conversation context
+    
+    if not message:
+        return jsonify({"error": "No message provided"}), 400
+
+    msg_lower = message.lower()
+
+    # ── Intent 1: Greetings ───────────────────────────────────────────────────
+    greetings = ["hi", "hello", "hey", "good morning", "good evening", "help"]
+    if any(g in msg_lower for g in greetings) and len(msg_lower) < 20:
+        return jsonify({
+            "reply": (
+                "Hello! I'm GrievAI Assistant. I can help you:\n\n"
+                "• **Track your complaint** — Share your Complaint ID (e.g. CMP2026-1234)\n"
+                "• **Answer policy questions** — Ask about railways, banking, tax, health, police, housing, telecom\n"
+                "• **Get guidance** — Learn about your rights and procedures\n\n"
+                "What would you like to know?"
+            ),
+            "intent": "greeting",
+            "sources": [],
+        })
+
+    # ── Intent 2: Complaint tracking ──────────────────────────────────────────
+    import re as _re
+    cid_match = _re.search(r'cmp\d{4}-\d+', msg_lower)
+
+    track_keywords = ["track", "status", "where is my", "what happened", "update on",
+                      "complaint id", "my complaint", "check complaint"]
+    is_track = cid_match or any(k in msg_lower for k in track_keywords)
+
+    if is_track and cid_match:
+        cid = cid_match.group(0).upper()
+        db  = get_db()
+        row = db.execute("SELECT * FROM complaints WHERE complaint_id=?", (cid,)).fetchone()
+        db.close()
+
+        if not row:
+            return jsonify({
+                "reply": (
+                    f"I couldn't find complaint **{cid}**. "
+                    "Please check the ID — it should look like CMP2026-XXXX."
+                ),
+                "intent": "track",
+                "sources": [],
+            })
+
+        row = dict(row)
+        reply = (
+            f"📋 **Complaint {cid} Status**\n\n"
+            f"• **Status:** {row['status']}\n"
+            f"• **Department:** {row['department_label']}\n"
+            f"• **Priority:** {row['priority']}\n"
+            f"• **Submitted:** {str(row['timestamp'])[:10]}\n\n"
+        )
+        
+        if row['status'] == 'Pending':
+            reply += (
+                "⏳ Your complaint is in the queue. The department typically reviews "
+                "complaints within **2-3 business days**. High-priority complaints "
+                "are processed faster.\n\n"
+                "You can ask me about the policy related to your complaint type for more details."
+            )
+        elif row['status'] == 'In Progress':
+            reply += (
+                "🔄 Good news — the department is actively working on your complaint. "
+                "You should receive an update or resolution within **5-7 business days**."
+            )
+        else:
+            reply += "✅ Your complaint has been marked as **Solved** by the department."
+
+        return jsonify({
+            "reply": reply,
+            "intent": "track",
+            "sources": [],
+            "context": {"last_complaint_id": cid, "department": row['department_label']}
+        })
+
+    # ── Intent 3: Follow-up questions about tracked complaint ─────────────────
+    followup_keywords = [
+        "how long", "how much time", "when will", "time", "duration", "how many days",
+        "what next", "next step", "what should i do", "what happens now"
+    ]
+    
+    if any(k in msg_lower for k in followup_keywords):
+        last_dept = context.get("department")
+        last_cid  = context.get("last_complaint_id")
+        
+        if last_cid:  # Follow-up to a tracked complaint
+            return jsonify({
+                "reply": (
+                    "⏱️ **Typical Response Times:**\n\n"
+                    "• **Pending → In Progress:** 2-3 business days\n"
+                    "• **In Progress → Solved:** 5-7 business days\n"
+                    "• **High Priority:** Expedited processing (1-3 days)\n\n"
+                    "The exact timeline depends on complaint complexity and department workload. "
+                    "You can track updates anytime by sharing your Complaint ID.\n\n"
+                    "💡 **Next Steps:**\n"
+                    "• Wait for department to review (you'll see status change to 'In Progress')\n"
+                    "• Department officer will contact you if additional info is needed\n"
+                    "• Check back here for real-time status updates"
+                ),
+                "intent": "followup",
+                "sources": [],
+            })
+        else:
+            # Generic time question
+            return jsonify({
+                "reply": (
+                    "⏱️ **General Complaint Processing Time:**\n\n"
+                    "• **Review:** 2-3 business days\n"
+                    "• **Resolution:** 5-10 business days (varies by department)\n"
+                    "• **High Priority:** 1-3 business days\n\n"
+                    "You can track your complaint status anytime by sharing your Complaint ID (e.g. CMP2026-XXXX)."
+                ),
+                "intent": "followup",
+                "sources": [],
+            })
+
+    # ── Intent 4: Policy questions via RAG ────────────────────────────────────
+    if RAG_AVAILABLE:
+        # Detect department from message
+        dept_keywords = {
+            "RailMinIndia"  : ["train","railway","irctc","ticket","tdr","rail","refund"],
+            "RBI"           : ["bank","atm","upi","fraud","loan","rbi","account","credit card","debit"],
+            "TRAI_Ind"      : ["jio","airtel","vodafone","telecom","sim","internet","trai","broadband","mobile"],
+            "DelhiPolice"   : ["police","fir","crime","theft","stolen","robbery","harassment","assault"],
+            "MoHFW_INDIA"   : ["hospital","health","ayushman","pmjay","ambulance","doctor","medicine"],
+            "IncomeTaxIndia": ["tax","income","itr","tds","pan","refund","demand notice","assessment"],
+            "dtptraffic"    : ["challan","traffic","vehicle","driving","echallan","license","fine"],
+            "MoHUA_India"   : ["housing","rera","builder","water","municipality","pmay","property"],
+        }
+
+        detected_dept = context.get("department", "")  # Use context if available
+        if not detected_dept:
+            best_dept, best_count = "RBI", 0
+            for dept, kws in dept_keywords.items():
+                count = sum(1 for k in kws if k in msg_lower)
+                if count > best_count:
+                    best_count = count
+                    best_dept  = dept
+            if best_count > 0:
+                detected_dept = best_dept
+
+        try:
+            from rag.retriever import retrieve_policy
+            chunks = retrieve_policy(
+                query      = message,
+                department = detected_dept if detected_dept else "RBI",
+                top_k      = 3,
+            )
+
+            if chunks and chunks[0]["score"] >= 0.25:
+                # Build a clean answer from top chunks
+                all_text = []
+                for chunk in chunks[:2]:  # Use top 2 chunks
+                    text = chunk["text"]
+                    # Clean: Remove template headers, separator lines, placeholders
+                    clean_lines = []
+                    for line in text.split("\n"):
+                        l = line.strip()
+                        if not l:
+                            continue
+                        # Skip headers (ALL CAPS lines)
+                        if _re.match(r'^[A-Z][A-Z\s\(\)\/\-—:.]{10,}$', l):
+                            continue
+                        # Skip separator lines (===, ---)
+                        if _re.match(r'^[=\-]{3,}$', l):
+                            continue
+                        # Skip template placeholders
+                        if _re.search(r'\[Citizen Name\]|\[ID\]|\[Amount\]|\[Police Station\]|\[Officer\]', l):
+                            continue
+                        # Skip "TEMPLATE" lines
+                        if "TEMPLATE" in l.upper() and len(l) < 50:
+                            continue
+                        clean_lines.append(l)
+                    
+                    if clean_lines:
+                        all_text.append(" ".join(clean_lines))
+                
+                # Extract first 5 sentences total
+                combined = " ".join(all_text)
+                sentences = _re.split(r'(?<=[.!?])\s+', combined.strip())
+                answer = " ".join(sentences[:6])  # More complete answer
+                
+                # Add department context
+                dept_display = DEPARTMENT_DISPLAY.get(detected_dept, detected_dept)
+                
+                reply = f"{answer}\n\n📚 *Source: {chunks[0]['source_label']} — {dept_display}*"
+                
+                # Add helpful follow-up
+                if "fir" in msg_lower or "police" in msg_lower:
+                    reply += "\n\n💡 **Need to file a complaint?** Use our [complaint portal](/complaint) to get instant AI-powered classification."
+                
+                sources = [c["source"] for c in chunks]
+
+                return jsonify({
+                    "reply": reply,
+                    "intent": "policy",
+                    "sources": sources,
+                    "context": {"department": detected_dept}
+                })
+        except Exception as e:
+            print(f"[Chat] RAG error: {e}")
+            import traceback
+            traceback.print_exc()
+
+    # ── Intent 5: Fallback ────────────────────────────────────────────────────
+    # Smart fallback based on keywords
+    if "how to" in msg_lower or "what is" in msg_lower or "tell me" in msg_lower:
+        return jsonify({
+            "reply": (
+                "I can help you with information about:\n\n"
+                "🚂 **Railways** — TDR refunds, ticket cancellations, train delays\n"
+                "🏦 **Banking (RBI)** — ATM fraud, unauthorized charges, loan issues\n"
+                "📱 **Telecom (TRAI)** — Network issues, plan changes, refunds\n"
+                "👮 **Police** — FIR registration, complaint procedures\n"
+                "🏥 **Health** — Ambulance services, hospital complaints\n"
+                "💰 **Income Tax** — TDS refunds, ITR filing, notices\n"
+                "🚗 **Traffic** — E-challans, contesting fines\n"
+                "🏠 **Housing (RERA)** — Builder delays, possession issues\n\n"
+                "Ask me about any specific topic, or share your Complaint ID to track status."
+            ),
+            "intent": "fallback",
+            "sources": [],
+        })
+    
+    return jsonify({
+        "reply": (
+            "I can help you:\n\n"
+            "• Track a complaint — Share your ID (e.g. CMP2026-XXXX)\n"
+            "• Answer policy questions — Ask about railways, banking, police, tax, etc.\n\n"
+            "What would you like to know?"
+        ),
+        "intent": "fallback",
+        "sources": [],
+    })
+
+
+# ─────────────────────────────────────────────
+#  RAG — AI Draft Response
+# ─────────────────────────────────────────────
+@app.route("/rag_assist", methods=["POST"])
+def rag_assist():
+    """
+    Generate an AI-drafted response for a complaint using RAG.
+    
+    Can be called with either:
+      1. complaint_id (from dashboard) - fetches from DB
+      2. complaint_text + department + priority (from public complaint page) - uses direct data
+    
+    Request JSON:
+        Option 1: { "complaint_id": "CMP2026-xxxx" }
+        Option 2: { "complaint_text": "...", "department": "RBI", "priority": "High", "citizen_name": "..." }
+
+    Response JSON:
+        {
+            "draft_response":   "Dear ...",
+            "provider":         "gemini" | "groq" | "openai" | "template",
+            "model_used":       "models/gemini-3.8-flash",
+            "sources_used":     ["policy.txt", "faq.txt"],
+            "faithfulness_ok":  true,
+            "faithfulness_note": "...",
+            "policy_chunks":    [...],
+            "similar_cases":    [...],
+            "rag_available":    true
+        }
+    """
+    if not RAG_AVAILABLE:
+        return jsonify({
+            "error"        : "RAG module not available. Please install: pip install -r requirements_extended.txt",
+            "rag_available": False,
+        }), 503
+
+    data = request.json or {}
+    
+    # Option 1: complaint_id provided (from dashboard)
+    complaint_id = data.get("complaint_id", "").strip()
+    if complaint_id:
+        db  = get_db()
+        row = db.execute(
+            "SELECT * FROM complaints WHERE complaint_id=?", (complaint_id,)
+        ).fetchone()
+        db.close()
+
+        if not row:
+            return jsonify({"error": "Complaint not found"}), 404
+
+        row = dict(row)
+        complaint_text = row["complaint_text"]
+        department     = row["department"]
+        priority       = row["priority"]
+        citizen_name   = row.get("citizen_name", "Citizen")
+    
+    # Option 2: Direct data (from public complaint page)
+    else:
+        complaint_text = data.get("complaint_text", "").strip()
+        department     = data.get("department", "").strip()
+        priority       = data.get("priority", "Medium")
+        citizen_name   = data.get("citizen_name", "Citizen")
+        
+        if not complaint_text or not department:
+            return jsonify({"error": "complaint_text and department required"}), 400
+
+    try:
+        result = rag_draft(
+            complaint_text = complaint_text,
+            department     = department,
+            priority       = priority,
+            citizen_name   = citizen_name,
+            fast_mode      = True,   # single attempt per provider, no long retries
+        )
+        return jsonify({
+            "draft_response"  : result.draft_response,
+            "provider"        : result.provider,
+            "model_used"      : result.model_used,
+            "sources_used"    : result.sources_used,
+            "faithfulness_ok" : result.faithfulness_ok,
+            "faithfulness_note": result.faithfulness_note,
+            "policy_chunks"   : [
+                {"text": c["text"][:300], "source": c["source"], "score": c["score"]}
+                for c in result.policy_chunks
+            ],
+            "similar_cases"   : [
+                {"text": c["text"][:200], "similarity_pct": c.get("similarity_pct","—")}
+                for c in result.similar_cases
+            ],
+            "rag_available"   : True,
+            "dept_display"    : result.dept_display,
+        })
+    except Exception as e:
+        import traceback
+        print(f"[RAG ERROR] {traceback.format_exc()}")
+        return jsonify({
+            "error": f"RAG generation failed: {str(e)}",
+            "rag_available": True
+        }), 500
+
+
+# ─────────────────────────────────────────────
+#  Voice Agent Integration
+# ─────────────────────────────────────────────
+@app.route("/api/voice/transcribe", methods=["POST"])
+def voice_transcribe():
+    """
+    Transcribe uploaded audio file to text.
+    Used for voice complaint submission.
+    Accepts WebM (from browser) or WAV audio files.
+    """
+    if "audio" not in request.files:
+        return jsonify({"error": "No audio file provided"}), 400
+    
+    audio_file = request.files["audio"]
+    language = request.form.get("language", "en")
+    
+    # Save uploaded audio temporarily
+    import tempfile
+    temp_dir = tempfile.gettempdir()
+    
+    # Detect file format from mimetype or filename
+    filename = audio_file.filename or "recording"
+    if "webm" in audio_file.content_type or filename.endswith(".webm"):
+        temp_audio_path = os.path.join(temp_dir, f"voice_{uuid.uuid4().hex}.webm")
+        wav_audio_path = os.path.join(temp_dir, f"voice_{uuid.uuid4().hex}.wav")
+    else:
+        temp_audio_path = os.path.join(temp_dir, f"voice_{uuid.uuid4().hex}.wav")
+        wav_audio_path = temp_audio_path
+    
+    audio_file.save(temp_audio_path)
+    
+    try:
+        # Convert WebM to WAV if necessary
+        if temp_audio_path != wav_audio_path:
+            try:
+                from pydub import AudioSegment
+                audio = AudioSegment.from_file(temp_audio_path, format="webm")
+                audio.export(wav_audio_path, format="wav")
+                print(f"[Voice] Converted WebM to WAV: {wav_audio_path}")
+            except ImportError:
+                print("[Voice] Warning: pydub not available, trying direct processing...")
+                wav_audio_path = temp_audio_path
+            except Exception as e:
+                print(f"[Voice] Conversion warning: {e}, using original file")
+                wav_audio_path = temp_audio_path
+        
+        # Use Google Speech Recognition (free, no API key needed)
+        import speech_recognition as sr
+        recognizer = sr.Recognizer()
+        
+        # Speech recognition expects WAV format
+        with sr.AudioFile(wav_audio_path) as source:
+            # Adjust for ambient noise
+            recognizer.adjust_for_ambient_noise(source, duration=0.5)
+            audio_data = recognizer.record(source)
+        
+        # Language mapping for Indian languages
+        lang_codes = {
+            "en": "en-IN",
+            "hi": "hi-IN",
+            "ta": "ta-IN",
+            "te": "te-IN",
+            "bn": "bn-IN",
+            "mr": "mr-IN",
+            "gu": "gu-IN",
+            "kn": "kn-IN",
+            "ml": "ml-IN",
+            "pa": "pa-IN",
+        }
+        lang_code = lang_codes.get(language, "en-IN")
+        
+        # Transcribe audio
+        text = recognizer.recognize_google(audio_data, language=lang_code)
+        print(f"[Voice] Transcribed ({language}): {text[:100]}")
+        
+        # If not English, translate to English for complaint processing
+        translated_text = text
+        if language != "en":
+            try:
+                from googletrans import Translator
+                translator = Translator()
+                result = translator.translate(text, src=language, dest="en")
+                translated_text = result.text
+                print(f"[Voice] Translated to English: {translated_text[:100]}")
+            except Exception as trans_err:
+                print(f"[Voice] Translation warning: {trans_err}")
+                translated_text = text  # Fallback to original
+        
+        # Cleanup temp files
+        try:
+            if os.path.exists(temp_audio_path):
+                os.remove(temp_audio_path)
+            if os.path.exists(wav_audio_path) and wav_audio_path != temp_audio_path:
+                os.remove(wav_audio_path)
+        except Exception as cleanup_err:
+            print(f"[Voice] Cleanup warning: {cleanup_err}")
+        
+        return jsonify({
+            "success": True,
+            "text": text,
+            "translated_text": translated_text,
+            "detected_language": language,
+        })
+    
+    except sr.UnknownValueError:
+        return jsonify({
+            "success": False,
+            "error": "Could not understand audio. Please speak clearly and try again."
+        }), 400
+    except sr.RequestError as e:
+        return jsonify({
+            "success": False,
+            "error": f"Speech recognition service error: {e}"
+        }), 500
+    except ImportError as e:
+        return jsonify({
+            "success": False,
+            "error": "Speech recognition library not installed. Install SpeechRecognition package."
+        }), 500
+    except Exception as e:
+        print(f"[Voice] Transcription error: {e}")
+        import traceback
+        traceback.print_exc()
+        return jsonify({
+            "success": False,
+            "error": f"Transcription failed: {str(e)}"
+        }), 500
+    finally:
+        # Final cleanup attempt
+        try:
+            if os.path.exists(temp_audio_path):
+                os.remove(temp_audio_path)
+            if 'wav_audio_path' in locals() and os.path.exists(wav_audio_path) and wav_audio_path != temp_audio_path:
+                os.remove(wav_audio_path)
+        except:
+            pass
 
 
 # ─────────────────────────────────────────────

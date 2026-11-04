@@ -363,6 +363,66 @@
               </button>
             </div>
           </div>
+
+          <!-- ── RAG AI Draft Response Panel ── -->
+          <div class="col-12" id="rag-panel">
+            <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:0.5rem">
+              <!-- Panel header -->
+              <div style="background:linear-gradient(135deg,#1e3a5f,#0ea5e9);padding:0.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:0.6rem;color:white">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span style="font-weight:700;font-size:0.9rem">AI Draft Response</span>
+                  <span id="rag-provider-badge" style="background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:50px;font-size:0.7rem;font-weight:600"></span>
+                </div>
+                <button id="rag-generate-btn" onclick="generateRagDraft()" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;padding:0.35rem 0.9rem;border-radius:50px;font-size:0.8rem;cursor:pointer;font-weight:600;transition:all 0.2s">
+                  <i class="fa-solid fa-bolt me-1"></i>Generate Draft
+                </button>
+              </div>
+
+              <!-- Loading state -->
+              <div id="rag-loading" style="display:none;padding:1.5rem;text-align:center;background:#F8FAFC">
+                <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                <span style="font-size:0.85rem;color:var(--text-muted)">Retrieving policy context and generating response...</span>
+              </div>
+
+              <!-- Draft output -->
+              <div id="rag-output" style="display:none;padding:1.25rem;background:#F8FAFC">
+                <!-- Faithfulness flag -->
+                <div id="rag-faith-banner" style="display:none;padding:0.5rem 0.875rem;border-radius:var(--radius-sm);margin-bottom:0.875rem;font-size:0.8rem;font-weight:600"></div>
+
+                <!-- Draft text (editable) -->
+                <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem">
+                  Draft Response <span style="font-weight:400;text-transform:none;letter-spacing:0">(editable — review before use)</span>
+                </div>
+                <textarea id="rag-draft-text"
+                  style="width:100%;min-height:180px;padding:0.875rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.85rem;line-height:1.7;color:var(--text);background:white;resize:vertical;font-family:inherit"
+                  placeholder="Draft will appear here..."></textarea>
+
+                <!-- Sources used -->
+                <div id="rag-sources" style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+                  <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600">Sources:</span>
+                </div>
+
+                <!-- Similar cases (shown if available) -->
+                <div id="rag-similar-section" style="display:none;margin-top:0.875rem">
+                  <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem">Similar Past Cases</div>
+                  <div id="rag-similar-list"></div>
+                </div>
+              </div>
+
+              <!-- Error state -->
+              <div id="rag-error" style="display:none;padding:1rem 1.25rem;background:#FEF2F2">
+                <span style="color:var(--red);font-size:0.85rem"><i class="fa-solid fa-triangle-exclamation me-1"></i></span>
+                <span id="rag-error-text" style="font-size:0.85rem;color:var(--red)"></span>
+              </div>
+
+              <!-- Placeholder (initial) -->
+              <div id="rag-placeholder" style="padding:1.25rem;background:#F8FAFC;text-align:center;color:var(--text-muted)">
+                <i class="fa-solid fa-robot" style="font-size:1.5rem;margin-bottom:0.5rem;display:block;opacity:0.3"></i>
+                <div style="font-size:0.83rem">Click <strong>Generate Draft</strong> to get an AI-powered response based on retrieved policy context.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

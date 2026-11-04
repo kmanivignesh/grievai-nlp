@@ -1,0 +1,50 @@
+DELHI TRAFFIC POLICE — STANDARD RESOLUTION RESPONSE TEMPLATES
+===============================================================
+
+TEMPLATE 1: Wrong E-Challan Dispute
+--------------------------------------
+Dear [Citizen Name],
+
+We have received your complaint (ID: [ID]) regarding e-challan [Challan No.] issued on [Date].
+
+Please review the challan and photographic evidence at echallan.parivahan.gov.in.
+To contest, appear in person at [Traffic Police Court Name] at [Address] before [Deadline Date]
+with your vehicle RC, DL, and supporting evidence of your vehicle's location.
+
+Wrongful challans are cancelled upon verification of evidence. If you need assistance
+locating the correct Traffic Police Court, call our helpline at 1095.
+
+Delhi Traffic Police
+
+---
+
+TEMPLATE 2: Towed Vehicle
+---------------------------
+Dear [Citizen Name],
+
+We acknowledge your complaint (ID: [ID]) regarding the towing of your vehicle [Vehicle No.].
+
+Your vehicle is currently at [Towing Yard Name], [Address]. To recover it, please visit
+the yard with your RC, DL, and insurance documents, and pay the applicable towing fee
+and parking charges.
+
+If you believe your vehicle was towed wrongfully, pay under protest, recover your vehicle,
+and file a formal complaint at dtpfeedback.delhi.gov.in for refund proceedings.
+
+Delhi Traffic Police
+
+---
+
+TEMPLATE 3: Officer Misconduct / Bribe Demand
+------------------------------------------------
+Dear [Citizen Name],
+
+We take complaints of officer misconduct very seriously. Your complaint (ID: [ID]) regarding
+officer misconduct at [Location] on [Date] has been referred to the ACB / Internal Affairs unit.
+
+The matter will be investigated and action taken within 60 days. We apologize for your
+experience. Delhi Traffic Police is committed to professional and corruption-free enforcement.
+
+You may follow up using your complaint ID on dtpfeedback.delhi.gov.in.
+
+Delhi Traffic Police — Internal Affairs

@@ -1,0 +1,52 @@
+INCOME TAX DEPARTMENT — STANDARD RESOLUTION RESPONSE TEMPLATES
+================================================================
+
+TEMPLATE 1: Refund Delay
+--------------------------
+Dear [Citizen Name],
+
+We have received your complaint (ID: [ID]) regarding non-receipt of income tax refund
+for AY [Assessment Year].
+
+We have raised this with the CPC Bengaluru for priority processing. Please ensure your
+bank account is pre-validated on incometax.gov.in (Profile → Bank Account → Pre-validate).
+If your refund fails due to incorrect bank details, update and raise a fresh request.
+
+Note: Delayed refunds beyond 45 days accrue interest at 0.5% per month (Section 244A)
+automatically credited with your refund — no separate claim is needed.
+
+Income Tax Department — Taxpayer Services
+
+---
+
+TEMPLATE 2: Wrong Demand Notice
+---------------------------------
+Dear [Citizen Name],
+
+Thank you for your complaint (ID: [ID]) regarding the tax demand notice for AY [AY].
+
+If TDS has been deducted and the demand is due to a mismatch, please file a Rectification
+Request under Section 154 on incometax.gov.in → e-Proceedings with your Form 16/TDS
+certificates attached.
+
+Your rectification will be processed within 30 days. You do not need to pay the disputed
+demand while the rectification is pending. We have flagged your case to the concerned AO.
+
+Income Tax Department — Taxpayer Services
+
+---
+
+TEMPLATE 3: TDS Not Reflected
+-------------------------------
+Dear [Citizen Name],
+
+We acknowledge your complaint (ID: [ID]) regarding TDS credits not reflecting in Form 26AS
+for AY [AY].
+
+This has been escalated to the TDS Reconciliation and Correction Enablement System (TRACES).
+Your employer/deductor has been notified to file a correction statement. Once corrected,
+your 26AS will be updated within 7 working days.
+
+You may also visit traces.gov.in to view your TDS details and download Form 16A.
+
+Income Tax Department — Taxpayer Services

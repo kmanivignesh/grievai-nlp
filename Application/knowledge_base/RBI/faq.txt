@@ -1,0 +1,60 @@
+RESERVE BANK OF INDIA — FREQUENTLY ASKED QUESTIONS (FAQ)
+==========================================================
+
+Q1: Money was deducted from my account at an ATM but no cash was dispensed. What should I do?
+A: This is a failed ATM transaction. The amount should be automatically reversed within
+   5 business days by your bank. If not received in 5 days, you are entitled to compensation
+   of ₹100 per day of delay. File a complaint with your bank's customer care immediately
+   with your transaction reference number. If unresolved in 30 days, escalate to RBI
+   Ombudsman at cms.rbi.org.in.
+
+Q2: There is an unauthorised transaction on my account. What is my liability?
+A: If the fraud was due to the bank's negligence, your liability is ZERO. If it was a
+   third-party breach and you report it within 3 working days, your liability is also ZERO.
+   Report immediately to your bank's 24-hour helpline and get a written acknowledgement.
+   The bank must credit the disputed amount provisionally within 10 working days while
+   investigating.
+
+Q3: The bank is charging me hidden fees that were not disclosed. What can I do?
+A: RBI mandates banks to provide a Key Fact Statement (KFS) disclosing all charges upfront.
+   If the bank charged undisclosed fees, first write to the bank's Grievance Redressal
+   Officer (GRO). If unresolved in 30 days, file with RBI Ombudsman at cms.rbi.org.in.
+   The Ombudsman can award compensation for mental agony and harassment.
+
+Q4: My cheque was dishonoured despite having sufficient balance. What are my rights?
+A: A cheque dishonoured due to bank error (technical failure, not insufficient funds) means
+   the bank is liable for any financial loss caused. File a complaint immediately with the
+   branch manager. If unresolved in 30 days, escalate to RBI Ombudsman. You may also
+   send a legal notice to the bank for compensation.
+
+Q5: How do I file a complaint with the RBI Ombudsman?
+A: You can file online at cms.rbi.org.in. You need:
+   1. Your bank complaint reference number
+   2. The bank's response (or proof that 30 days have passed without response)
+   3. Details of your complaint with supporting documents
+   The service is FREE of charge. Ombudsman can award up to ₹20 lakh in compensation.
+
+Q6: A UPI payment failed but money was deducted. When will I get a refund?
+A: UPI failed transactions are auto-reversed within 1 business day by NPCI. If not reversed
+   in 5 days, report to your bank. If the bank does not resolve in 30 days, file with the
+   RBI Ombudsman. You can also raise a dispute at disputes.npci.org.in.
+
+Q7: My bank is not giving me a loan despite a good credit score. What are my rights?
+A: Banks have discretion in lending decisions based on internal policies. However, if you
+   suspect discriminatory treatment, you can file a complaint with the bank's GRO. If the
+   bank does not provide a reason for rejection, that itself is grounds for a complaint.
+
+Q8: My bank is charging a prepayment penalty on my floating rate home loan. Is this legal?
+A: No. RBI has prohibited banks from charging prepayment penalties on floating rate loans
+   (individual borrowers) since June 2012. If charged, file a complaint with your bank
+   immediately and demand a refund. If unresolved, escalate to RBI Ombudsman.
+
+Q9: How long does the Ombudsman take to resolve a complaint?
+A: The RBI Integrated Ombudsman aims to resolve complaints within 30 days of receiving
+   a complete complaint. Complex cases may take longer. You will receive updates via the
+   CMS portal.
+
+Q10: What happens if the Ombudsman's decision is not acceptable to me?
+A: You can appeal against the Ombudsman's decision to the Appellate Authority (Deputy
+   Governor, RBI) within 30 days. Beyond that, you can approach the Consumer Forum
+   or Civil Courts.

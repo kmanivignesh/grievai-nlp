@@ -1,0 +1,77 @@
+RESERVE BANK OF INDIA — CONSUMER GRIEVANCE POLICY
+RBI Banking Ombudsman Scheme & Customer Protection Guidelines
+=============================================================
+
+1. GRIEVANCE REDRESSAL FRAMEWORK
+----------------------------------
+The RBI Integrated Ombudsman Scheme (RBI-IOS) 2021 provides a cost-free grievance redressal
+mechanism for banking and financial service customers. Complaints can be filed at:
+  - Online: cms.rbi.org.in (Complaint Management System)
+  - Centralised Receipt & Processing Centre (CRPC): 14448 (toll-free)
+  - Email: cms@rbi.org.in
+  - Post: Centralised Receipt & Processing Centre, RBI, 4th Floor, Sector 17, Chandigarh – 160017
+
+2. COMPLAINT CATEGORIES & TIMELINES
+--------------------------------------
+| Category                          | Bank Resolution | Ombudsman Escalation |
+|-----------------------------------|-----------------|----------------------|
+| ATM / Debit Card Fraud            | 10 working days | After 30 days        |
+| Credit Card Disputes              | 30 days         | After 30 days        |
+| UPI / IMPS Transaction Failure    | 5 business days | After 30 days        |
+| Cheque Dishonour                  | Immediate       | After 30 days        |
+| Unauthorised Account Transactions | 10 working days | After 30 days        |
+| Loan Overcharging / Hidden Fees   | 30 days         | After 30 days        |
+| KYC / Account Opening Issues      | 30 days         | After 30 days        |
+| Fixed Deposit / RD Disputes       | 30 days         | After 30 days        |
+
+3. ZERO LIABILITY — UNAUTHORISED TRANSACTIONS
+----------------------------------------------
+As per RBI Circular RBI/2017-18/15, customer liability is determined by negligence:
+  - If the fraud is due to bank's negligence: ZERO liability for the customer
+  - If third-party breach (no customer negligence): ZERO liability IF reported within 3 working days
+  - If reported 4–7 days after breach: Capped liability (₹5,000–₹25,000 based on account type)
+  - If reported after 7 days: Liability as per bank's board-approved policy
+  - IMPORTANT: Customer must report unauthorised transactions immediately to the bank
+
+4. ATM FRAUD & FAILED TRANSACTIONS
+-------------------------------------
+- Failed ATM transactions (amount deducted, no cash dispensed): Auto-reversal within 5 business days
+- If reversal not received in 5 days, customer entitled to ₹100 per day as compensation
+- ATM fraud: Report to bank within 24 hours; bank must credit provisional amount within 10 working days
+  while investigation is ongoing
+
+5. UPI / DIGITAL PAYMENT DISPUTES
+-----------------------------------
+- Wrong credit / debit: Report to bank within 3 days for zero liability
+- UPI transaction failure: Refund within 1 business day (auto-reversal by NPCI)
+- If not reversed in 5 days → escalate to bank → escalate to NPCI Dispute Portal (disputes.npci.org.in)
+
+6. BANKING OMBUDSMAN ESCALATION
+---------------------------------
+You can approach the Banking Ombudsman ONLY if:
+  a) The bank has rejected your complaint, OR
+  b) No response within 30 days of filing with the bank, OR
+  c) The response is unsatisfactory
+Ombudsman can award compensation up to ₹20 lakh (₹1 crore for credit card issues)
+File at: cms.rbi.org.in within 1 year of bank's rejection
+
+7. LOAN & CREDIT GRIEVANCES
+-----------------------------
+- Pre-payment penalty: Floating rate loans — NO prepayment penalty (RBI Circular 2012)
+- Hidden charges: Banks must disclose all charges upfront (Key Fact Statement mandatory)
+- Credit score impact: File dispute with CIBIL/Equifax directly; bank must resolve in 30 days
+- Loan restructuring requests: Bank must respond within 30 days
+
+8. CUSTOMER RIGHTS
+-------------------
+- Right to know: Banks must provide clear information on all charges, interest rates
+- Right to fair treatment: No discriminatory service based on region, gender, religion
+- Right to grievance redressal: Every bank must have a dedicated Grievance Redressal Officer
+- Grievance Redressal Officer details must be displayed at all branches and websites
+
+9. ESCALATION PATH
+--------------------
+Step 1: Contact your bank's customer care / branch manager
+Step 2: If unresolved in 30 days → File with Banking Ombudsman at cms.rbi.org.in
+Step 3: Ombudsman cannot resolve → Appeal to Appellate Authority (Deputy Governor, RBI)
+Step 4: Consumer Court / Civil Court for matters beyond Ombudsman jurisdiction

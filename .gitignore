@@ -1,16 +1,17 @@
 # ============================================================
-# NLP Project – Public Complaints Classification
+# NLP Project – Public Complaints Classification with RAG
 # .gitignore
 # ============================================================
 
-# ─── Large Raw / Source Datasets ────────────────────────────
+# ═══════════════════════════════════════════════════════════
+# DATASETS (Large Files - Not Tracked)
+# ═══════════════════════════════════════════════════════════
+
+# ─── Raw Source Datasets ────────────────────────────────────
 public_complaints_50k_final.csv
 public_complaints_complex.csv
 public_complaints_noisy.csv
 public_complaints_priority_updated.csv
-
-# ─── Zip Archives ───────────────────────────────────────────
-*.zip
 
 # ─── Processed / Split Dataset CSVs (too large for GitHub) ──
 data/train_preprocessed.csv
@@ -33,32 +34,59 @@ data/priority/transformers/train.csv
 data/priority/transformers/test.csv
 data/priority/transformers/val.csv
 
-# ─── Saved Model Weights (too large; download from HuggingFace) ─
+# ─── Archives ───────────────────────────────────────────────
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ═══════════════════════════════════════════════════════════
+# MODEL FILES (Large - Not Tracked)
+# ═══════════════════════════════════════════════════════════
+
+# ─── Model Weights (Download from HuggingFace) ──────────────
 *.safetensors
 *.bin
 *.pt
 *.pth
 *.onnx
+*.h5
+*.pkl
+*.pickle
 
-# But keep small config files
+# ─── Keep Small Config Files ────────────────────────────────
 !config.json
 !tokenizer_config.json
+!special_tokens_map.json
+!vocab.txt
 
-# ─── Tokenizer large files ───────────────────────────────────
+# ─── Tokenizer Large Files ──────────────────────────────────
 tokenizer.json
 training_args.bin
+sentencepiece.bpe.model
+merges.txt
 
-# ─── Jupyter Notebook Checkpoints ───────────────────────────
-.ipynb_checkpoints/
-**/.ipynb_checkpoints/
+# ═══════════════════════════════════════════════════════════
+# PYTHON & DEPENDENCIES
+# ═══════════════════════════════════════════════════════════
 
-# ─── Python Artifacts ───────────────────────────────────────
+# ─── Python Cache & Bytecode ────────────────────────────────
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.pyo
 *.pyd
 .Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+*.manifest
+*.spec
 
 # ─── Virtual Environments ───────────────────────────────────
 venv/
@@ -66,32 +94,272 @@ env/
 .env
 .venv/
 ENV/
+env.bak/
+venv.bak/
+pythonenv*/
 
-# ─── IDE / Editor ───────────────────────────────────────────
+# ─── Pip / Package Managers ─────────────────────────────────
+pip-log.txt
+pip-delete-this-directory.txt
+.Python
+Pipfile.lock
+
+# ═══════════════════════════════════════════════════════════
+# JUPYTER NOTEBOOKS
+# ═══════════════════════════════════════════════════════════
+
+# ─── Notebook Checkpoints ───────────────────────────────────
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# ═══════════════════════════════════════════════════════════
+# IDE & EDITOR FILES
+# ═══════════════════════════════════════════════════════════
+
+# ─── VS Code ────────────────────────────────────────────────
 .vscode/
+*.code-workspace
+
+# ─── PyCharm / IntelliJ ─────────────────────────────────────
 .idea/
+*.iml
+*.iws
+*.ipr
+
+# ─── Sublime Text ───────────────────────────────────────────
 *.sublime-project
 *.sublime-workspace
-.DS_Store
-Thumbs.db
-desktop.ini
 
-# ─── Logs & Temp Files ──────────────────────────────────────
+# ─── Vim / Emacs ────────────────────────────────────────────
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+
+# ─── Operating System ───────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ═══════════════════════════════════════════════════════════
+# LOGS & TEMPORARY FILES
+# ═══════════════════════════════════════════════════════════
+
+# ─── Log Files ──────────────────────────────────────────────
 *.log
+*.log.*
+logs/
+**/*.log
+
+# ─── Temporary Files ────────────────────────────────────────
 *.tmp
 *.temp
+*.bak
+*.backup
+*.swp
+*.swo
 tmp/
 temp/
+.tmp/
+.temp/
+
+# ═══════════════════════════════════════════════════════════
+# CACHING & BUILD ARTIFACTS
+# ═══════════════════════════════════════════════════════════
 
 # ─── HuggingFace Cache ──────────────────────────────────────
 .cache/
 transformers_cache/
+huggingface_cache/
 
-# ─── Application (Flask Web App) ────────────────────────────
+# ─── Pytest Cache ───────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ─── MyPy Cache ─────────────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ─── Ruff Cache ─────────────────────────────────────────────
+.ruff_cache/
+
+# ═══════════════════════════════════════════════════════════
+# APPLICATION-SPECIFIC (Flask/RAG System)
+# ═══════════════════════════════════════════════════════════
+
+# ─── Sensitive Data (Passwords, API Keys) ───────────────────
+Application/.env
+Application/.env.local
+Application/.env.*.local
 Application/passwords.txt
+*.key
+*.pem
+*.crt
+secrets.json
+
+# ─── Database Files (Runtime, Not Tracked) ──────────────────
 Application/database/*.db
-Application/static/uploads/
+Application/database/*.sqlite
+Application/database/*.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Keep Database Init Script ──────────────────────────────
+!Application/database/init_db.py
+
+# ─── User Uploads (Images, Audio) ───────────────────────────
+Application/static/uploads/*
+Application/static/audio/*
+Application/temp/*
+uploads/
+audio/
+
+# ─── Keep Uploads Directory (Empty) ─────────────────────────
+!Application/static/uploads/.gitkeep
+!Application/static/audio/.gitkeep
+!Application/temp/.gitkeep
+
+# ─── Model Files in Application (Large) ─────────────────────
 Application/models/**/*.safetensors
 Application/models/**/*.bin
 Application/models/**/tokenizer.json
 Application/models/**/training_args.bin
+Application/models/**/*.pt
+Application/models/**/*.pth
+
+# ─── Keep Model Config Files ────────────────────────────────
+!Application/models/**/config.json
+!Application/models/**/tokenizer_config.json
+!Application/models/**/special_tokens_map.json
+
+# ─── RAG Vector Store (Generated, Can Be Rebuilt) ───────────
+Application/rag/vector_store/*.npy
+Application/rag/vector_store/*.pkl
+
+# ─── Keep Vector Store Metadata (Small) ─────────────────────
+!Application/rag/vector_store/*.json
+
+# ─── Evaluation Results (Generated) ─────────────────────────
+Application/rag/evaluation_results.json
+Application/rag/evaluation_report.md
+evaluation_*.json
+evaluation_*.csv
+
+# ─── Test Audio Files (Generated) ───────────────────────────
+test_*.mp3
+test_*.wav
+test_*.webm
+test_audio.*
+*.webm
+
+# ═══════════════════════════════════════════════════════════
+# DOCUMENTATION (Keep Only Main README)
+# ═══════════════════════════════════════════════════════════
+
+# ─── Ignore All Markdown Docs Except README ─────────────────
+*.md
+
+# ─── Keep Main README ────────────────────────────────────────
+!README.md
+
+# ─── Exclude Generated HTML Docs ────────────────────────────
+docs/_build/
+docs/.doctrees/
+site/
+
+# ═══════════════════════════════════════════════════════════
+# IMPORTANT: KEEP THESE FILES (Explicitly Not Ignored)
+# ═══════════════════════════════════════════════════════════
+
+# Core Application Files
+!Application/app.py
+!Application/voice_agent.py
+!Application/requirements.txt
+!Application/requirements_extended.txt
+
+# RAG System Files
+!Application/rag/__init__.py
+!Application/rag/vector_store.py
+!Application/rag/retriever.py
+!Application/rag/generator.py
+!Application/rag/chunker.py
+!Application/rag/web_scraper.py
+!Application/rag/generation_evaluator.py
+!Application/rag/build_index.py
+
+# Knowledge Base (All .txt files)
+!Application/knowledge_base/**/*.txt
+
+# Templates & Static Files
+!Application/templates/**/*.html
+!Application/static/css/**/*.css
+!Application/static/js/**/*.js
+
+# Test Files
+!Application/test_*.py
+!Application/testcase.txt
+
+# Main README Only
+!README.md
+
+# Configuration Files
+!.gitignore
+!.gitattributes
+!setup.py
+!setup.cfg
+!pyproject.toml
+!requirements*.txt
+!*.json
+!*.yaml
+!*.yml
+
+# ═══════════════════════════════════════════════════════════
+# MISC
+# ═══════════════════════════════════════════════════════════
+
+# ─── Security Scanner Results ───────────────────────────────
+.bandit
+.safety
+safety-report.json
+
+# ─── Coverage Reports ───────────────────────────────────────
+coverage.xml
+*.cover
+.hypothesis/
+
+# ─── macOS ──────────────────────────────────────────────────
+*.dmg
+*.app
+
+# ─── Windows ────────────────────────────────────────────────
+*.exe
+*.msi
+*.msix
+
+# ─── Linux ──────────────────────────────────────────────────
+*.AppImage
+*.deb
+*.rpm
+
+# ═══════════════════════════════════════════════════════════
+# END OF .gitignore
+# ═══════════════════════════════════════════════════════════
+
+
+Application\setup_rag.bat
+
+GITIGNORE_UPDATE_SUMMARY.txt
+remove_extra_docs.ps1

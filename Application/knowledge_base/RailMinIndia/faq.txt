@@ -1,0 +1,72 @@
+INDIAN RAILWAYS — FREQUENTLY ASKED QUESTIONS (FAQ)
+====================================================
+
+Q1: My train was delayed by 5 hours. Can I get a refund?
+A: Yes. If your train is delayed by more than 3 hours and you choose not to travel, you are
+   entitled to a full refund. File a TDR (Ticket Deposit Receipt) on the IRCTC portal within
+   72 hours of the scheduled departure. The refund is credited to your original payment source
+   within 7–10 working days.
+
+Q2: The food served in the pantry car was of very poor quality. What can I do?
+A: You can file a complaint immediately on the Rail Madad app or SMS "RAIL" to 139 while
+   still on the train. Provide your PNR number, coach number, and details of the complaint.
+   For en-route food complaints, resolution is targeted within 4 hours. You can also demand
+   a refund for the food amount through the same channel.
+
+Q3: I cancelled my confirmed ticket. When will I get my refund?
+A: Refunds are processed based on cancellation time:
+   - More than 48 hrs before departure: deduction of ₹60–₹120 per passenger (clerkage charge)
+   - 48–12 hrs before: 25% deduction
+   - 12–4 hrs before: 50% deduction
+   - Less than 4 hrs: no refund
+   Refund is credited to the original payment source in 7–10 working days.
+
+Q4: My IRCTC account was charged but no ticket was issued. What should I do?
+A: Failed transaction refunds are automatically processed within 5 business days. If you do
+   not receive the refund in 5 days, contact IRCTC customer care at 0755-6610661 or raise
+   a complaint at care.irctc.co.in. Keep your bank transaction reference number handy.
+
+Q5: A Railway employee misbehaved with me. How do I complain?
+A: Note down the employee's name, badge number, designation, and station/train details. File
+   a complaint on Rail Madad portal, or write to the Divisional Railway Manager (DRM) of
+   the concerned division. For urgent cases, contact the Station Master at the nearest station.
+   Resolution timeline is 30 days.
+
+Q6: My luggage was stolen on the train. What should I do?
+A: Immediately contact the Train Superintendent (TS) and file a complaint in the on-board
+   complaint book. At the next station, file an FIR with Railway Protection Force (RPF) or
+   Government Railway Police (GRP). Call RPF helpline 182. Keep a copy of the complaint
+   for follow-up.
+
+Q7: My Tatkal ticket booking failed but the money was deducted. When will I get a refund?
+A: If a Tatkal booking fails (payment deducted but ticket not generated), a full refund is
+   automatically initiated within 5 business days. No manual claim is needed. If not received
+   within 7 business days, contact IRCTC at 0755-6610661.
+
+Q8: How do I get a lower berth as a senior citizen?
+A: When booking online on IRCTC, check the "Senior Citizen" box during passenger details
+   entry. Railways have a reserved quota of lower berths for senior citizens. If not available
+   at booking, request the Train Superintendent on board for allotment from available berths.
+
+Q9: The train coach was extremely dirty. How do I report it?
+A: Take a photo and report immediately via Rail Madad app (railmadad.indianrailways.gov.in)
+   or call 138. For en-route cleanliness complaints, action is taken within 4 hours. The
+   complaint is routed to the On-Board Housekeeping Service (OBHS) team.
+
+Q10: I was given a wrong seat/berth. How do I resolve this?
+A: Contact the Travelling Ticket Examiner (TTE) on board immediately. They have authority
+   to resolve berth disputes. If the TTE is uncooperative, escalate to the Train Superintendent.
+   Keep your e-ticket screenshot as proof of your berth allocation.
+
+Q11: My PNR status shows waitlisted. Will I get a confirmed berth?
+A: Waitlist confirmation depends on cancellations. Monitor your PNR status on the IRCTC app.
+   If waitlisted at chart preparation (typically 4 hrs before departure), you will not be
+   allocated a berth in reserved coaches. You may travel in general (unreserved) coaches with
+   a separate platform ticket and the existing waitlisted ticket.
+
+Q12: How do I escalate an unresolved complaint?
+A: Step 1: Rail Madad portal or 139 (7-day timeline)
+   Step 2: Write to the Divisional Railway Manager (DRM) of concerned division
+   Step 3: Zonal General Manager's office
+   Step 4: Railway Board, Rail Bhawan, New Delhi
+   Step 5: Railway Claims Tribunal for monetary compensation disputes

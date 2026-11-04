@@ -1,0 +1,75 @@
+RESERVE BANK OF INDIA — STANDARD RESOLUTION RESPONSE TEMPLATES
+================================================================
+
+TEMPLATE 1: ATM Fraud / Unauthorised Transaction
+--------------------------------------------------
+Dear [Citizen Name],
+
+Thank you for reporting the unauthorised transaction on your account (Complaint ID: [ID]).
+
+As per RBI's Zero Liability framework, we have escalated this to your concerned bank for
+immediate action. The bank has been directed to:
+  1. Block further transactions on the compromised account/card
+  2. Provisionally credit the disputed amount within 10 working days
+  3. Complete investigation within 90 days
+
+If you have not already done so, please:
+- File a police complaint / FIR for the fraud
+- Get a written acknowledgement from your bank
+
+If the bank does not credit the amount within 10 working days, please escalate to the
+RBI Ombudsman at cms.rbi.org.in (free of charge).
+
+RBI Consumer Education & Protection Cell
+
+---
+
+TEMPLATE 2: Failed ATM Transaction
+------------------------------------
+Dear [Citizen Name],
+
+We acknowledge your complaint (ID: [ID]) regarding the failed ATM transaction where
+₹[Amount] was deducted but no cash was dispensed.
+
+As per RBI guidelines, the bank is required to reverse this amount within 5 business days.
+If the reversal is delayed beyond 5 days, you are entitled to compensation of ₹100 per
+day of delay.
+
+Please file a complaint with your bank's customer care with your transaction reference
+number. If unresolved in 30 days, file with us at cms.rbi.org.in.
+
+RBI Consumer Education & Protection Cell
+
+---
+
+TEMPLATE 3: Hidden Charges / Loan Dispute
+-------------------------------------------
+Dear [Citizen Name],
+
+Thank you for bringing the matter of undisclosed charges to our attention (Complaint ID: [ID]).
+
+RBI mandates that all charges must be disclosed in the Key Fact Statement (KFS) before
+loan disbursement. Charges not included in KFS are not payable by the customer.
+
+We have forwarded your complaint to the concerned bank's Grievance Redressal Officer (GRO)
+for resolution within 30 days. If unsatisfied with their response, you may file directly
+with the RBI Ombudsman at cms.rbi.org.in where compensation can be awarded.
+
+RBI Consumer Education & Protection Cell
+
+---
+
+TEMPLATE 4: UPI / Digital Payment Failure
+-------------------------------------------
+Dear [Citizen Name],
+
+We have received your complaint (ID: [ID]) regarding a failed UPI transaction of
+₹[Amount] on [Date].
+
+Failed UPI transactions are typically auto-reversed by NPCI within 1 business day.
+If not reversed in 5 business days, your bank is obligated to resolve the issue.
+You may also raise a dispute at disputes.npci.org.in with your UPI transaction ID.
+
+If the bank does not resolve within 30 days, escalate to us at cms.rbi.org.in.
+
+RBI Consumer Education & Protection Cell

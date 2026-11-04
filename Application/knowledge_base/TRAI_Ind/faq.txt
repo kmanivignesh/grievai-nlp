@@ -1,0 +1,52 @@
+TRAI — FREQUENTLY ASKED QUESTIONS (FAQ)
+========================================
+
+Q1: My telecom operator charged me for services I never subscribed to. What can I do?
+A: This is an unauthorized VAS (Value Added Service) activation. Operators are required
+   to deactivate and fully refund unauthorized VAS charges within 24 hours of complaint.
+   First, call your operator's customer care and demand immediate deactivation and refund.
+   If not resolved within 3 days, file a complaint on TRAI's portal at tccms.trai.gov.in.
+
+Q2: My broadband speed is much lower than what was advertised. Can I complain?
+A: Yes. If your actual speed is consistently below 80% of the advertised speed, you have
+   grounds for a complaint. First document the slow speeds using speed test apps at various
+   times. File a complaint with your operator's customer care. If unresolved in 7 days,
+   escalate to the Appellate Authority. Further escalation to TRAI at tccms.trai.gov.in.
+
+Q3: I am receiving too many spam calls despite registering on DND. What do I do?
+A: Note down the phone number/sender ID, date, and time of each unsolicited call. Report via:
+   - TRAI DND App (Android/iOS)
+   - SMS: "UCC <sender_number> <dd/mm/yyyy>" to 1909
+   - TRAI portal: tccms.trai.gov.in
+   Operators must act within 3 days. Persistent violators face fines up to ₹1,00,000.
+
+Q4: My operator changed my postpaid plan without my consent. What are my rights?
+A: Operators cannot change your plan without explicit consent. This is a violation of TRAI
+   regulations. File a complaint immediately with the operator's customer care demanding:
+   1. Immediate reversal to your original plan
+   2. Refund of any additional charges
+   If not resolved within 3 days, file on tccms.trai.gov.in. You can also approach
+   the Appellate Authority within 3 months.
+
+Q5: My mobile number porting request has been rejected without valid reason. What can I do?
+A: Operators must provide a specific valid reason for MNP rejection. If rejected without
+   valid reason, file a complaint with the operator's Appellate Authority. You can also
+   complain to TRAI at tccms.trai.gov.in. TRAI takes MNP violations seriously.
+
+Q6: My internet connection has been down for 3 days. The operator is not responding. What next?
+A: For urban broadband outages, the operator is required to restore service within 3 days.
+   If not restored, you are entitled to a proportional refund for the downtime period.
+   Escalate to the operator's Appellate Authority if customer care fails. If still unresolved,
+   file at TRAI's consumer portal: tccms.trai.gov.in.
+
+Q7: How do I register a complaint with TRAI directly?
+A: Go to tccms.trai.gov.in and register. You will need:
+   1. Your registered mobile number or broadband account number
+   2. Operator's complaint/docket number (from your previous complaint with the operator)
+   3. Details of the issue and supporting documents
+   TRAI will forward the complaint to the operator for resolution and monitor the outcome.
+
+Q8: The operator disconnected my service while my bill was under dispute. Is this legal?
+A: No. Operators cannot disconnect service during an active billing dispute as long as you
+   have paid the undisputed portion of the bill. This is a TRAI regulation. File an urgent
+   complaint on tccms.trai.gov.in and request immediate reconnection.

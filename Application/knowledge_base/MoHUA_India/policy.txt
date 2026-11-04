@@ -1,0 +1,75 @@
+MINISTRY OF HOUSING AND URBAN AFFAIRS — GRIEVANCE POLICY
+=========================================================
+
+1. GRIEVANCE REDRESSAL FRAMEWORK
+----------------------------------
+MoHUA handles complaints related to urban infrastructure, housing, sanitation, water supply,
+and urban local bodies. Channels:
+  - National Urban Grievance Portal: pgportal.gov.in
+  - PMAY (Pradhan Mantri Awas Yojana) Helpline: 1800-11-6163 (toll-free)
+  - Swachh Bharat Mission: swachhbharatmission.gov.in
+  - Smart Cities Mission: smartcities.gov.in
+  - RERA Complaints (housing): State RERA portals
+  - Twitter: @MoHUA_India
+
+2. COMPLAINT CATEGORIES & TIMELINES
+--------------------------------------
+| Category                          | Expected Resolution |
+|-----------------------------------|---------------------|
+| Drinking Water Supply             | 7 days (ULB)        |
+| Drainage / Sewage Blockage        | 3 days (emergency)  |
+| Solid Waste Management            | 7 days              |
+| Road / Footpath Damage            | 30 days             |
+| Illegal Construction              | 30 days             |
+| Street Lighting                   | 7 days              |
+| PMAY Housing Scheme               | 30 days             |
+| RERA Housing Dispute              | Per RERA Tribunal   |
+
+3. PMAY — PRADHAN MANTRI AWAS YOJANA
+--------------------------------------
+- EWS (Economically Weaker Section) and LIG (Low Income Group) families eligible
+- Urban PMAY: Housing subsidy through Credit Linked Subsidy Scheme (CLSS)
+- Income limits: EWS: up to ₹3 lakh/year; LIG: ₹3–6 lakh/year; MIG-I: ₹6–12 lakh/year
+- Application: pmaymis.gov.in or through Urban Local Body (ULB)
+- Grievances on PMAY: Call 1800-11-6163 or raise at pmaymis.gov.in
+- Status check: pmaymis.gov.in → Citizen Assessment → Track Your Assessment Status
+
+4. REAL ESTATE REGULATORY AUTHORITY (RERA)
+-------------------------------------------
+- All real estate projects above 500 sqm or 8 units must be RERA registered
+- Builder delayed possession: RERA provides compensation at SBI MCLR+1% per month on
+  the invested amount for the delay period
+- Builder not delivering promised amenities: File with State RERA
+- Misleading advertisements by builders: RERA complaint
+- State RERA portals: UP RERA (up-rera.in), MahaRERA (maharera.mahaonline.gov.in), etc.
+- Refund of full amount if builder fails to hand over possession
+
+5. WATER SUPPLY & SANITATION
+------------------------------
+- Drinking water supply: Contact your Urban Local Body (ULB) / Municipal Corporation
+- Delhi water complaints: Delhi Jal Board — 1916 or delhijalboard.nic.in
+- Sewage blockage: ULB emergency team — report within 24 hours
+- Water quality issues: Test request through municipal corporation; CPCB standards apply
+- If ULB unresponsive: Escalate to MoHUA via pgportal.gov.in
+
+6. SWACHH BHARAT MISSION (URBAN)
+----------------------------------
+- Complaint about poor solid waste management in your area: swachhbharatmission.gov.in
+- Open defecation: Report to local ULB or Swachh Bharat app
+- Garbage not collected: Report to sanitation department of municipal corporation
+
+7. ILLEGAL CONSTRUCTION
+-------------------------
+- Report illegal construction to the local Urban Local Body (ULB) or municipal corporation
+- Request in writing for inspection by the Building Department
+- If ULB unresponsive within 30 days: Escalate to District Collector / State government
+- For violation of building by-laws in DDA areas (Delhi): Contact DDA enforcement wing
+
+8. ESCALATION PATH
+--------------------
+Step 1: Urban Local Body (ULB) / Municipal Corporation
+Step 2: District Collector / Urban Development Authority
+Step 3: State Urban Development Department
+Step 4: Ministry of Housing and Urban Affairs (MoHUA) via pgportal.gov.in
+Step 5: RERA Tribunal (housing-specific disputes)
+Step 6: Consumer Court / Civil Court

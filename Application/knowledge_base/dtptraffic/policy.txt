@@ -1,0 +1,74 @@
+DELHI TRAFFIC POLICE — GRIEVANCE & ENFORCEMENT POLICY
+======================================================
+
+1. GRIEVANCE CHANNELS
+-----------------------
+  - Traffic Helpline: 1095 / 011-25844444
+  - e-Challan Portal: echallan.parivahan.gov.in
+  - Delhi Traffic Police Website: delhitrafficpolice.nic.in
+  - Twitter: @dtptraffic
+  - Feedback/Complaint Portal: dtpfeedback.delhi.gov.in
+
+2. E-CHALLAN SYSTEM
+----------------------
+- E-challans are issued by automated cameras at intersections and by traffic police officers
+- Check challan status: echallan.parivahan.gov.in → Check Challan Status (enter vehicle number or challan no.)
+- Payment: Online at echallan.parivahan.gov.in, Paytm, or in person at traffic courts
+- Challan payment deadline: Typically 60 days from issue date
+- Outstanding challans must be cleared for vehicle registration renewal and fitness certificate
+
+3. CONTESTING A CHALLAN
+--------------------------
+- Grounds for contesting: Vehicle sold/transferred, wrong vehicle number, vehicle not at location
+- How to contest: Appear in person at the Traffic Police Court (TPC) mentioned on challan
+  with supporting evidence
+- Required documents: Vehicle RC, DL, insurance, pollution certificate, and evidence
+  (e.g., parking receipt, GPS logs, toll receipts proving alternate location)
+- If vehicle transferred but RC not updated: Contest with sale deed + delivery receipt
+
+4. TRAFFIC OFFENCES & FINE AMOUNTS (Motor Vehicles (Amendment) Act 2019)
+--------------------------------------------------------------------------
+| Offence                              | Fine (₹)         |
+|--------------------------------------|------------------|
+| Drunken Driving (first offence)      | ₹10,000 or 6 months imprisonment |
+| Drunken Driving (repeat)             | ₹15,000 or 2 years imprisonment |
+| Over-speeding (LMV)                  | ₹1,000–₹2,000    |
+| Driving without helmet               | ₹1,000 + 3-month DL suspension |
+| Mobile phone while driving           | ₹1,000–₹5,000    |
+| Seat belt violation                  | ₹1,000            |
+| Signal jumping                       | ₹1,000–₹5,000    |
+| Driving without valid DL             | ₹5,000            |
+| Driving without insurance            | ₹2,000 or 3 months imprisonment |
+| Overloading passenger vehicle        | ₹1,000 per extra passenger |
+| Wrong side driving                   | ₹5,000            |
+| No pollution certificate             | ₹10,000 or 6 months imprisonment |
+
+5. ACCIDENT REPORTING
+-----------------------
+- Report accident to Traffic Police: Call 112 or 1095
+- Hit-and-run cases: FIR at nearest police station; compensation from Solatium Fund
+- Third-party insurance claims: Contact insurance company with FIR copy and medical bills
+- Accident data: Traffic Police maintain records useful for insurance claims
+
+6. DRIVING LICENCE & VEHICLE DOCUMENTS
+----------------------------------------
+- DL renewal, new DL: sarthi.parivahan.gov.in
+- Vehicle RC transfer, address change: vahan.parivahan.gov.in
+- Pollution Certificate (PUC): Mandatory; valid for 1 year (new vehicles) / 6 months (others)
+- Driving without valid documents: Subject to heavy fines under MV Act 2019
+
+7. TOWING & IMPOUNDED VEHICLES
+---------------------------------
+- Illegally parked vehicles may be towed
+- Recovery from towing yard: Pay towing fee (₹700–₹2,000 depending on vehicle type) + parking charges
+- Towed vehicle locations: Call 1095 or check delhitrafficpolice.nic.in
+- If vehicle towed wrongfully: Contest at Traffic Police Court; file complaint at dtpfeedback.delhi.gov.in
+
+8. ESCALATION PATH
+--------------------
+Step 1: Traffic Police helpline 1095 or dtpfeedback portal
+Step 2: SHO of concerned Traffic Police Circle
+Step 3: Assistant Commissioner of Police (ACP-Traffic)
+Step 4: Deputy Commissioner of Police (Traffic)
+Step 5: Special Commissioner (Traffic)
+Step 6: Commissioner of Police

@@ -1,0 +1,71 @@
+INCOME TAX DEPARTMENT — TAXPAYER GRIEVANCE POLICY
+==================================================
+
+1. GRIEVANCE REDRESSAL FRAMEWORK
+----------------------------------
+Income Tax grievances can be filed through:
+  - e-Filing Portal: incometax.gov.in → Grievances section
+  - AaykarSetu App (mobile)
+  - Aaykar Sampark Kendra: 1800-103-0025 / 1800-419-0025 (toll-free)
+  - Centralised Processing Centre (CPC), Bengaluru: for e-filed return processing issues
+  - Twitter: @IncomeTaxIndia
+
+2. COMPLAINT CATEGORIES & TIMELINES
+--------------------------------------
+| Category                          | Expected Resolution |
+|-----------------------------------|---------------------|
+| ITR Processing Delays             | 20–45 days (CPC)    |
+| Refund Not Received               | 30 days             |
+| Wrong Tax Demand Notice           | 30 days             |
+| TDS Credit Mismatch               | 30 days             |
+| PAN Card Issues                   | 15 days             |
+| Assessment-Related Disputes       | Per Appellate Timeline |
+| Tax Officer Misconduct            | 60 days             |
+
+3. INCOME TAX REFUND POLICY
+-----------------------------
+- Refunds issued after return is processed by CPC Bengaluru
+- Direct credit to bank account linked with PAN (validate at incometax.gov.in → Pre-validate bank account)
+- Timelines: E-filed returns — 15–45 days after ITR-V verification
+- If refund not received in 45 days of filing: raise grievance on e-filing portal
+- Refund failed due to wrong bank account: Update bank account on e-filing portal and raise grievance
+- Interest on delayed refund: 0.5% per month under Section 244A (automatic — no separate claim needed)
+
+4. WRONG TAX DEMAND NOTICES
+-----------------------------
+- Demand notice under Section 143(1): May be issued if TDS credits don't match or income mismatch
+- First action: Check 26AS / AIS (Annual Information Statement) on incometax.gov.in
+- If demand is wrong: File a rectification request under Section 154 on e-filing portal
+- Do NOT pay a demand you believe is wrong without consulting a tax professional
+- Response to demand notice must be submitted within 30 days of receipt
+- If TDS not credited by employer/deductor: File complaint against deductor; CPC will resolve
+
+5. TDS (TAX DEDUCTED AT SOURCE)
+----------------------------------
+- View TDS credits: Form 26AS or AIS on incometax.gov.in
+- TDS not reflecting: Employer / deductor may not have filed TDS returns; report to CPC
+- Wrong TDS deduction: Contact employer for correction; file Form 26B for excess TDS refund
+- TDS on property purchase (Section 194IA): Buyer must deduct 1% and deposit via Form 26QB
+
+6. PAN CARD ISSUES
+--------------------
+- PAN application / correction: nsdl.co.in or utiitsl.com
+- Lost PAN: Apply for duplicate at nsdl.co.in; provide PAN number if known
+- PAN-Aadhaar linking mandatory: Link at incometax.gov.in (penalty for non-linking)
+- Multiple PAN: Surrender extra PAN immediately; holding multiple PAN is an offence
+
+7. TAX ASSESSMENT & APPEAL
+----------------------------
+- Assessment under Section 143(3): Personal assessment; respond to scrutiny notice with documents
+- Dispute resolution: Income Tax Appellate Tribunal (ITAT) → High Court → Supreme Court
+- Vivad se Vishwas scheme: Tax dispute settlement (when available)
+- Faceless Assessment / Appeal: All assessments are faceless; no need to visit tax office
+
+8. ESCALATION PATH
+--------------------
+Step 1: Grievance on incometax.gov.in e-filing portal
+Step 2: Assessing Officer (AO) of your jurisdiction
+Step 3: Commissioner of Income Tax (CIT-A) — First Appellate Authority
+Step 4: Income Tax Appellate Tribunal (ITAT)
+Step 5: High Court (substantial questions of law)
+Step 6: Supreme Court

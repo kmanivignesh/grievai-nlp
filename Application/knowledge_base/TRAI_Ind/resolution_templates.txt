@@ -1,0 +1,53 @@
+TRAI — STANDARD RESOLUTION RESPONSE TEMPLATES
+===============================================
+
+TEMPLATE 1: Unauthorized VAS / Billing Overcharge
+---------------------------------------------------
+Dear [Citizen Name],
+
+Thank you for bringing this to our attention (Complaint ID: [ID]).
+
+We have escalated your complaint regarding unauthorized charges of ₹[Amount] by [Operator Name]
+to the operator's Grievance Redressal department. As per TRAI regulations, the operator is
+required to:
+  1. Deactivate the unauthorized service immediately
+  2. Issue a full refund within 24–72 hours
+
+If the refund is not processed within 3 days, please revert with the operator's complaint
+reference number so we can escalate further.
+
+TRAI Consumer Affairs Division
+
+---
+
+TEMPLATE 2: Broadband / Network Outage
+-----------------------------------------
+Dear [Citizen Name],
+
+We acknowledge your complaint (ID: [ID]) regarding the broadband/network outage with
+[Operator Name] since [Date].
+
+For urban areas, operators are required to restore service within 3 days. We have flagged
+this with the operator. You are also entitled to a proportional refund for the downtime.
+
+If service is not restored within 3 days of this communication, please escalate to the
+operator's Appellate Authority or re-escalate through our portal.
+
+TRAI Consumer Affairs Division
+
+---
+
+TEMPLATE 3: Spam Calls / DND Violation
+-----------------------------------------
+Dear [Citizen Name],
+
+Thank you for reporting unsolicited commercial calls (Complaint ID: [ID]).
+
+Your complaint has been forwarded to [Operator Name] for action against the telemarketer.
+Operators are required to take action within 3 days. Verified violators face fines up to
+₹1,00,000 per violation.
+
+Continue reporting such calls via the TRAI DND app or SMS to 1909. Each report strengthens
+enforcement action against repeat violators.
+
+TRAI Consumer Affairs Division

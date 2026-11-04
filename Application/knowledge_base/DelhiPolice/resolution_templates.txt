@@ -1,0 +1,52 @@
+DELHI POLICE — STANDARD RESOLUTION RESPONSE TEMPLATES
+======================================================
+
+TEMPLATE 1: FIR Registration Acknowledgement
+----------------------------------------------
+Dear [Citizen Name],
+
+Your complaint (ID: [ID]) has been received and forwarded to the SHO of [Police Station Name]
+for registration and investigation.
+
+An FIR will be registered if the offence is cognizable. You are entitled to a free copy of
+the FIR once registered. The assigned Investigating Officer (IO) will contact you for your
+statement.
+
+For immediate assistance, please contact the police station at [PS Phone] or call 112.
+
+Delhi Police Grievance Cell
+
+---
+
+TEMPLATE 2: Cyber Crime Complaint
+-----------------------------------
+Dear [Citizen Name],
+
+Your cyber crime complaint (ID: [ID]) has been acknowledged and forwarded to the Cyber
+Crime Unit for investigation.
+
+Please also ensure you have:
+1. Reported at cybercrime.gov.in (national cyber crime portal)
+2. Informed your bank to place a transaction hold if financial fraud is involved
+3. Preserved all digital evidence (screenshots, transaction IDs, chat history)
+
+The Cyber Crime Unit will contact you within 48 hours for further details. Call 1930
+for urgent assistance.
+
+Delhi Police Cyber Crime Cell
+
+---
+
+TEMPLATE 3: Traffic Challan Dispute
+-------------------------------------
+Dear [Citizen Name],
+
+We have received your complaint (ID: [ID]) regarding e-challan [Challan Number].
+
+Please visit echallan.parivahan.gov.in to review the challan details and camera evidence.
+To contest, appear in person at the Traffic Police Court (TPC) at [Location] before [Date]
+with your vehicle registration, driving licence, and supporting evidence.
+
+If the challan was issued in error, it will be cancelled upon verification.
+
+Delhi Traffic Police

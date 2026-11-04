@@ -1,0 +1,75 @@
+DELHI POLICE — PUBLIC GRIEVANCE & COMPLAINT POLICY
+===================================================
+
+1. GRIEVANCE REDRESSAL FRAMEWORK
+----------------------------------
+Delhi Police provides multiple channels for lodging complaints and grievances:
+  - Online FIR: delhipolice.gov.in → Online Services → e-FIR (for cognizable offences)
+  - PCR: Dial 112 (emergency) or 100 (police control room)
+  - Women Helpline: 1091
+  - Cyber Crime: 1930 or cybercrime.gov.in
+  - Anti-Corruption: 1800-111-77 (toll-free)
+  - Senior Citizen Helpline: 1291
+  - Twitter: @DelhiPolice
+
+2. FIR REGISTRATION POLICY
+----------------------------
+- Every cognizable offence MUST be registered as an FIR; refusing to register is illegal
+  (Supreme Court ruling in Lalita Kumari v. Govt. of UP, 2013)
+- If police refuse to register FIR, complaint can be made to:
+  a) Senior police officer (DCP / ACP)
+  b) Magistrate under Section 156(3) CrPC
+- FIR copy must be given free of charge to the complainant
+- Zero FIR: FIR can be registered at any police station regardless of jurisdiction;
+  it is then transferred to the appropriate station
+
+3. COMPLAINT CATEGORIES & TIMELINES
+--------------------------------------
+| Category                        | Response Time    | Investigation |
+|---------------------------------|------------------|---------------|
+| Cognizable Offences (theft, etc)| FIR: Immediate   | 60–90 days    |
+| Non-cognizable Complaints       | NCR Filed: 24 hr | As directed   |
+| Missing Persons                 | FIR: Immediate   | Ongoing       |
+| Cyber Crime                     | FIR: 24–48 hrs   | 90 days       |
+| Domestic Violence               | FIR: Immediate   | 60 days       |
+| Traffic Accidents               | FIR: Immediate   | 30 days       |
+| Public Nuisance                 | Action: 24–72 hr | —             |
+
+4. CYBER CRIME POLICY
+-----------------------
+- Online financial fraud: Report within 24 hours at cybercrime.gov.in or call 1930
+  (faster response increases fund recovery chances)
+- Cyberbullying, morphed images, social media harassment: cybercrime.gov.in
+- Identity theft: File at cybercrime.gov.in + local police station
+- Bank fraud via online channels: Also report to bank immediately for hold on transactions
+
+5. TRAFFIC OFFENCES & E-CHALLANS
+----------------------------------
+- E-challans issued by traffic cameras; verify at echallan.parivahan.gov.in
+- Challenge a wrong challan: visit the concerned Traffic Police Court (TPC) or file online
+- Deadline to pay / contest challan: mentioned on challan (typically 60 days)
+- Hearings at Traffic Police Court: Bring vehicle registration, DL, and evidence
+- Challan for a vehicle you no longer own: File NOC/Transfer proof at nearest traffic court
+
+6. LOST & FOUND PROPERTY
+--------------------------
+- Report lost items to the nearest police station or Delhi Police e-lost portal
+- Lost property recovered by police: Advertised in local newspapers; claim with ownership proof
+- Lost mobile phone: Use CEIR portal (ceir.gov.in) to block/trace the phone
+
+7. POLICE MISCONDUCT
+----------------------
+- Complaint against police officer: Approach the concerned DCP / Additional CP (Vigilance)
+- Serious misconduct: Write to Police Commissioner's office
+- Corruption: Anti-Corruption Branch (ACB): 1800-111-77
+- National Human Rights Commission (NHRC): if rights violated
+
+8. ESCALATION PATH
+--------------------
+Step 1: Beat Constable → SHO (Station House Officer) of local PS
+Step 2: Sub-Divisional Police Officer (SDPO) / ACP
+Step 3: Deputy Commissioner of Police (DCP) of the District
+Step 4: Additional Commissioner of Police / Joint Commissioner
+Step 5: Commissioner of Police, Delhi
+Step 6: Lieutenant Governor of Delhi / Home Ministry
+Step 7: Courts (for legal remedies)

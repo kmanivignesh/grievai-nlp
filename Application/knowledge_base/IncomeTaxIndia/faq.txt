@@ -1,0 +1,54 @@
+INCOME TAX DEPARTMENT — FREQUENTLY ASKED QUESTIONS (FAQ)
+==========================================================
+
+Q1: I filed my ITR but haven't received my refund in 2 months. What should I do?
+A: First check your refund status at incometax.gov.in → Refund/Demand Status (login required).
+   Common reasons for delay: bank account not pre-validated, incorrect IFSC, return not processed.
+   Ensure your bank account is linked and pre-validated on the portal. If still pending,
+   raise a grievance on the e-filing portal under the Grievances section. CPC processes
+   refunds within 45 days; delays beyond that accrue interest at 0.5% per month (Section 244A).
+
+Q2: I received an income tax demand notice but I have already paid the tax / TDS was deducted. What do I do?
+A: First check your Form 26AS and AIS on incometax.gov.in to verify if TDS credits are
+   reflecting correctly. If the demand is due to a mismatch, file a Rectification Request
+   under Section 154 on the e-filing portal. Attach Form 16 / TDS certificates as evidence.
+   Do NOT pay the demand if you believe it is incorrect until you file the rectification.
+   Resolution takes 30 days.
+
+Q3: My employer deducted TDS but it is not showing in Form 26AS. What can I do?
+A: This means your employer has not deposited or reported the TDS correctly. Take the
+   following steps:
+   1) Inform your employer / HR department immediately and ask them to file a correction
+      in their TDS return (Form 24Q/26Q)
+   2) File a grievance on the e-filing portal if the employer does not respond
+   3) The jurisdictional TDS officer can take action against the employer for non-compliance
+   Keep Form 16 and salary slips as evidence.
+
+Q4: I received a notice for income I never earned. Is it a scam?
+A: Do not ignore any official notice — first verify its authenticity. Genuine IT notices
+   are issued through the e-filing portal only (no email/SMS notices with payment links).
+   Log in to incometax.gov.in → e-Proceedings to check for any genuine notices against your PAN.
+   If no notice exists on the portal, the communication is likely a phishing attempt — report
+   it to cybercrime.gov.in. If genuine, respond within 30 days.
+
+Q5: I have two PAN cards. What should I do?
+A: Holding multiple PAN cards is an offence under Section 272B (penalty ₹10,000). Surrender
+   the extra PAN immediately by filling Form 49A with a surrender request at nsdl.co.in
+   or any IT office. Keep the PAN that is linked to your Aadhaar, bank accounts, and employer.
+
+Q6: My PAN-Aadhaar linking failed on the portal. How do I fix it?
+A: Common reasons: name/date of birth mismatch between PAN and Aadhaar records. If mismatch:
+   Correct Aadhaar data at UIDAI (uidai.gov.in) or PAN data at NSDL (nsdl.co.in) to ensure they match.
+   After correction, retry linking at incometax.gov.in. If still failing, file a grievance
+   on the portal or call 1800-103-0025.
+
+Q7: The tax officer added income from sources I didn't have during assessment. How do I appeal?
+A: File an appeal before the Commissioner of Income Tax (Appeals) — CIT(A) — within 30 days
+   of receiving the assessment order. The appeal is filed online at incometax.gov.in.
+   You will need to pay the disputed tax amount (or 20% under dispute stay provisions)
+   before the appeal is admitted. Consider consulting a Chartered Accountant for this.
+
+Q8: How do I check the status of my grievance filed on the e-filing portal?
+A: Log in to incometax.gov.in → Grievances → View Grievances. Each grievance has a status
+   (Open / Under Process / Closed). Expected resolution is within 30 days.
+   If not resolved, you can submit a reminder or escalate through the portal.

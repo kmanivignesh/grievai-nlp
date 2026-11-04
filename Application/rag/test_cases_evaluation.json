@@ -1,0 +1,50 @@
+[
+    {
+        "complaint_text": "My train was delayed by 5 hours and I had to miss an important meeting. I demand a full refund of my ticket fare.",
+        "department": "RailMinIndia",
+        "priority": "High",
+        "reference_response": "Dear Citizen, Thank you for contacting Indian Railways. We sincerely apologize for the inconvenience caused due to the train delay. As per the TDR (Ticket Deposit Receipt) policy, you are eligible for a full refund since your train was delayed by more than 3 hours. Please file a TDR online through the IRCTC website within 30 days of the journey date. The refund will be processed within 60 days and credited to the source account. For assistance, contact the helpline at 139. Sincerely, Indian Railways — Grievance Cell"
+    },
+    {
+        "complaint_text": "Bank charged me Rs. 500 as hidden fees without any prior notification. This is unfair and I want the money refunded immediately.",
+        "department": "RBI",
+        "priority": "Medium",
+        "reference_response": "Dear Citizen, Thank you for reaching out to the Reserve Bank of India. As per RBI guidelines on Fair Practices Code, all banks must disclose all charges upfront in the Key Fact Statement (KFS) provided at account opening. Unauthorized or undisclosed charges are not permitted. Please file a complaint with your bank's grievance redressal officer first. If unresolved within 30 days, escalate to the Banking Ombudsman through the CMS portal at cms.rbi.org.in. The complaint must be filed within 1 year of the disputed transaction. The bank is obligated to refund unauthorized charges. Sincerely, Reserve Bank of India — Grievance Cell"
+    },
+    {
+        "complaint_text": "My mobile operator changed my plan from Rs. 299 to Rs. 599 without my consent and charged extra amount from my balance.",
+        "department": "TRAI_Ind",
+        "priority": "Medium",
+        "reference_response": "Dear Citizen, Thank you for contacting TRAI. Unauthorized plan changes by telecom operators are a violation of TRAI regulations. As per the Telecom Tariff Order, operators cannot change your plan or activate value-added services without explicit customer consent. You have the right to a full refund of the extra charges. File a complaint with your operator's nodal officer first. If unresolved within 8 weeks, escalate to TRAI through the online complaint portal at consumercare.trai.gov.in. Include details of the unauthorized charge, date, and amount. TRAI will direct the operator to reverse the charges and take disciplinary action. Sincerely, Telecom Regulatory Authority of India — Grievance Cell"
+    },
+    {
+        "complaint_text": "Police station refused to file my FIR for a theft that occurred at my house last night. The officer said it's not important enough.",
+        "department": "DelhiPolice",
+        "priority": "High",
+        "reference_response": "Dear Citizen, Thank you for contacting Delhi Police. Every citizen has the legal right to file an FIR for cognizable offences under Section 154 of CrPC. Theft is a cognizable offence and the police cannot refuse to register your FIR. If your FIR was denied, you can directly approach the Station House Officer (SHO) or the Duty Magistrate to file the complaint. Alternatively, file an e-FIR through the Delhi Police online portal at eservices.delhipolice.nic.in. For immediate assistance, contact the Police Control Room at 100 or the Public Grievance Helpline at 011-23490000. A copy of the FIR must be provided to you free of cost within 24 hours. Sincerely, Delhi Police — Grievance Cell"
+    },
+    {
+        "complaint_text": "I received an e-challan for a traffic violation on a date when my vehicle was parked at home. This is clearly a mistake and I want it cancelled.",
+        "department": "dtptraffic",
+        "priority": "Medium",
+        "reference_response": "Dear Citizen, Thank you for contacting Delhi Traffic Police. If you believe the e-challan was issued in error, you have the right to contest it. Visit the official e-challan portal at traffic.delhipolice.gov.in and check the challan details including the photo/video evidence. To contest the challan, file a written representation to the Traffic Police headquarters within 60 days, providing proof that your vehicle was not at the violation location (e.g., parking receipt, CCTV footage, witness statement). Alternatively, appear before the Adjudicating Officer on the scheduled court date mentioned in the challan. If your evidence is valid, the challan will be cancelled and no penalty will be charged. Sincerely, Delhi Traffic Police — Grievance Cell"
+    },
+    {
+        "complaint_text": "Ambulance did not arrive even after 45 minutes of calling 108. My father had a heart attack and we had to arrange private transport.",
+        "department": "MoHFW_INDIA",
+        "priority": "High",
+        "reference_response": "Dear Citizen, We sincerely apologize for the delay in ambulance response during this critical emergency. As per the National Ambulance Service (NAS) guidelines, emergency ambulances should respond within 15-20 minutes in urban areas. This delay is unacceptable and we are taking it seriously. Please file a formal complaint with the State Health Department and the National Health Mission (NHM) through the Ayushman Bharat portal at pmjay.gov.in. Include the exact time of call, call ID, and location details. The authorities will investigate the lapse and take corrective action. For future emergencies, you can also call the state emergency number 102 or private ambulance services. Your feedback helps us improve emergency healthcare services. Sincerely, Ministry of Health and Family Welfare — Grievance Cell"
+    },
+    {
+        "complaint_text": "I filed my income tax return 3 months ago but the refund is still not credited to my account. My TDS was deducted properly by employer.",
+        "department": "IncomeTaxIndia",
+        "priority": "Low",
+        "reference_response": "Dear Citizen, Thank you for contacting the Income Tax Department. Refunds are typically processed within 4-8 weeks of successful e-verification of ITR. To check your refund status, log in to the e-filing portal at incometax.gov.in and navigate to 'View Returns/Forms'. If the status shows 'Refund Issued', the amount should be credited within 7-10 working days. If there is a delay beyond 8 weeks, the issue may be due to incomplete bank details (IFSC code, account number mismatch) or pending processing at the Centralized Processing Centre (CPC). Raise a grievance through the e-nivaran portal at incometaxindia.gov.in/Pages/tax-services/e-nivaran.aspx with your acknowledgement number and PAN details. Interest at 6% per annum is payable for delayed refunds beyond 3 months. Sincerely, Income Tax Department — Grievance Cell"
+    },
+    {
+        "complaint_text": "Builder has delayed possession of my flat by 2 years. The project is registered under RERA but no action has been taken yet.",
+        "department": "MoHUA_India",
+        "priority": "Medium",
+        "reference_response": "Dear Citizen, Thank you for contacting the Ministry of Housing and Urban Affairs. Delayed possession by builders is a serious violation of RERA (Real Estate Regulatory Authority) Act, 2016. As a buyer, you are entitled to either compensation for the delay or refund of the full amount with interest if the delay exceeds the grace period mentioned in your agreement. File a complaint with the State RERA authority (e.g., MahaRERA, UP-RERA) through their online portal. Provide details of the booking agreement, payment receipts, and possession timeline. The RERA authority can order the builder to pay compensation at the interest rate mentioned in the agreement plus 2%, or allow you to withdraw from the project with full refund. For guidance, visit the National RERA portal at rera.gov.in or contact the consumer helpline at 1800-11-3377. Sincerely, Ministry of Housing and Urban Affairs — Grievance Cell"
+    }
+]

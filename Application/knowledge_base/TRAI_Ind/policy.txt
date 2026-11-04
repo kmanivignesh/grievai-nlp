@@ -1,0 +1,68 @@
+TELECOM REGULATORY AUTHORITY OF INDIA (TRAI) — CONSUMER GRIEVANCE POLICY
+=========================================================================
+
+1. GRIEVANCE REDRESSAL FRAMEWORK
+----------------------------------
+TRAI mandates all telecom operators to have a two-level grievance redressal system:
+  Level 1: Customer Care of the telecom operator (Call Centre / App)
+  Level 2: Appellate Authority of the operator
+  Level 3: TRAI Grievance Portal (tccms.trai.gov.in) — if dissatisfied with operator
+
+TRAI Helpline: 1800-110-414 (toll-free)
+TRAI Consumer Portal: tccms.trai.gov.in
+
+2. COMPLAINT TIMELINES
+------------------------
+| Type of Complaint                     | Operator Resolution | Appellate |
+|---------------------------------------|---------------------|-----------|
+| Billing Disputes                      | 30 days             | 3 months  |
+| Network / Connectivity Issues         | 7 days              | 3 months  |
+| Service Activation / Deactivation     | 3 days              | 3 months  |
+| Call Drop Complaints                  | 7 days              | 3 months  |
+| Number Portability (MNP) Issues       | 7 days              | 3 months  |
+| Unsolicited Commercial Calls (UCC)    | 3 days              | —         |
+| Data Speed / Quality Issues           | 7 days              | 3 months  |
+| Broadband Outage                      | 3 days (urban)      | 3 months  |
+
+3. BILLING DISPUTE REGULATIONS
+---------------------------------
+- Operators cannot disconnect service during a billing dispute if customer pays undisputed amount
+- Disputed bill amounts must be kept in abeyance till resolution
+- If operator overcharges, customer entitled to full refund of excess amount + compensation
+- Bill itemization must be provided free of charge on request
+
+4. UNSOLICITED COMMERCIAL COMMUNICATIONS (UCC)
+------------------------------------------------
+- Register on DND (Do Not Disturb) at trai.gov.in or call 1909 (toll-free)
+- DND registration effective within 7 days
+- Penal Blacklisting: Telemarketers violating DND rules face fines up to ₹1,00,000 per violation
+- Report UCC via TRAI DND app or SMS "UCC <sender's number> <date>" to 1909
+- TRAI Complaint: If operator does not act on UCC within 3 days
+
+5. MOBILE NUMBER PORTABILITY (MNP)
+------------------------------------
+- You have the right to port your mobile number to any operator while keeping the same number
+- MNP process: Generate UPC code → Submit porting request to new operator → Process within 7 days
+- Operators CANNOT impose conditions on MNP for customers not under contract
+- Port rejection must be communicated with valid reason within 7 days
+
+6. DATA SERVICES & NET NEUTRALITY
+-----------------------------------
+- TRAI enforces Net Neutrality: ISPs cannot discriminate against any internet content or service
+- Minimum broadband speed as defined by TRAI: 512 Kbps
+- If actual speed is less than 80% of advertised speed consistently, grounds for complaint
+- Operators must publish speed statistics publicly every quarter
+
+7. UNAUTHORIZED CHARGES / PLAN CHANGES
+----------------------------------------
+- Operators cannot change a customer's plan without explicit consent
+- Value Added Services (VAS) cannot be auto-activated; require double confirmation (opt-in)
+- If VAS activated without consent → full refund and deactivation within 24 hours
+- Unauthorized plan upgrades: Operator must reverse and refund within 3 days
+
+8. ESCALATION PATH
+--------------------
+Step 1: Operator's customer care (7–30 days depending on issue type)
+Step 2: Operator's Appellate Authority (within 3 months of operator's response / non-response)
+Step 3: TRAI Consumer Complaint Portal: tccms.trai.gov.in
+Step 4: Consumer Court for monetary compensation

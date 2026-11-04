@@ -1,0 +1,80 @@
+INDIAN RAILWAYS — PASSENGER GRIEVANCE POLICY
+Ministry of Railways, Government of India
+============================================
+
+1. GRIEVANCE REDRESSAL MECHANISM
+---------------------------------
+Indian Railways operates the Rail Madad portal (railmadad.indianrailways.gov.in) as the
+primary grievance redressal platform. Complaints can also be filed via:
+  - Helpline: 139
+  - SMS: "RAIL" to 139
+  - Twitter/X: @RailMinIndia, @RailwaySeva
+  - On-board complaint books available with Train Superintendents
+
+2. COMPLAINT CATEGORIES & RESOLUTION TIMELINES
+------------------------------------------------
+| Category                        | Expected Resolution Time |
+|---------------------------------|--------------------------|
+| Cleanliness / Hygiene           | 4 hours (en-route)       |
+| Catering / Food Quality         | 4 hours (en-route)       |
+| Ticketing / Booking Issues      | 7 working days           |
+| Refund Requests                 | 7–10 working days        |
+| Staff Misbehaviour              | 30 days                  |
+| Lost Property                   | 30 days                  |
+| Delay / Punctuality             | 15 days                  |
+| Safety / Security               | 15 days                  |
+| Infrastructure / Amenities      | 30 days                  |
+
+3. TICKET REFUND & CANCELLATION POLICY
+----------------------------------------
+- Cancellation before 48 hrs of departure: Clerkage charge only (₹60–₹120 per passenger)
+- Cancellation between 48 hrs and 12 hrs: 25% of fare subject to minimum flat rate
+- Cancellation between 12 hrs and 4 hrs: 50% of fare
+- No refund for cancellations within 4 hrs of departure (except waitlisted tickets)
+- Automatic TDR (Ticket Deposit Receipt) must be filed online within 72 hrs for train failure/cancellation refunds
+- Tatkal ticket: No refund except in case of train cancellation by Railways
+
+4. TRAIN DELAY COMPENSATION
+-----------------------------
+- No statutory monetary compensation for delays currently exists under Indian Railway law
+- In case of delay exceeding 3 hours, passengers are entitled to a full refund on unused portions
+- Complimentary meals may be provided for delays exceeding 6 hours on long-distance trains
+
+5. PNR STATUS & WAITLIST POLICY
+---------------------------------
+- Waitlisted (WL) passengers are not guaranteed a berth
+- Confirmation depends on cancellations in that class/train
+- PQWL (Pooled Quota Waitlist), GNWL (General Waitlist) have different confirmation probabilities
+- If waitlist does not confirm, passenger is not allowed to board reserved coaches
+
+6. UNRESERVED / GENERAL CLASS TRAVEL
+--------------------------------------
+- No advance booking; tickets at station counter or UTS app on day of travel
+- Season tickets available for commuters for monthly/quarterly passes
+
+7. ESCALATION PROCEDURE
+-------------------------
+Step 1: File on Rail Madad portal or call 139
+Step 2: If unresolved in 30 days → escalate to Divisional Railway Manager (DRM)
+Step 3: Further escalation → Zonal General Manager office
+Step 4: Final escalation → Railway Board, New Delhi
+Step 5: Consumer Forum / Railway Claims Tribunal for compensation claims
+
+8. IRCTC — ONLINE BOOKING
+---------------------------
+- Official booking platform: irctc.co.in and IRCTC Rail Connect app
+- Refunds processed to original payment source within 7–10 working days
+- For failed transactions where amount deducted: auto-refund within 5 business days
+- If not received in 5 days, raise complaint on IRCTC help portal or call 0755-6610661
+
+9. SENIOR CITIZEN & PERSONS WITH DISABILITY (PwD)
+---------------------------------------------------
+- Senior citizens (age ≥ 60) entitled to lower berth preference
+- PwD passengers entitled to reserved seats in general coaches
+- Escort facility available at major stations on request (RPF / Station Master)
+
+10. SECURITY & SAFETY GRIEVANCES
+----------------------------------
+- Crimes on trains / at stations: Contact Railway Protection Force (RPF) at 182
+- Medical emergencies on train: Contact Train Superintendent or call 138
+- All safety-related complaints treated as High Priority and assigned to RPF within 24 hours

@@ -1,0 +1,75 @@
+MINISTRY OF HEALTH AND FAMILY WELFARE — GRIEVANCE POLICY
+==========================================================
+
+1. GRIEVANCE REDRESSAL FRAMEWORK
+----------------------------------
+The Ministry of Health and Family Welfare handles complaints related to:
+  - Central Government hospitals (AIIMS, Safdarjung, RML, Lady Hardinge, etc.)
+  - Central government healthcare schemes (Ayushman Bharat / PM-JAY)
+  - Drug quality and pricing
+  - Medical education and professional misconduct
+  - COVID-19 related health issues
+
+Portals:
+  - Centralized Grievance Portal: pgportal.gov.in
+  - Ayushman Bharat (PM-JAY) Helpline: 14555
+  - National Health Mission: nhm.gov.in
+  - CDSCO (drug complaints): cdsco.gov.in
+  - Medical Council of India: mciindia.org
+
+2. COMPLAINT TIMELINES
+------------------------
+| Category                          | Expected Resolution |
+|-----------------------------------|---------------------|
+| Central Hospital Grievances       | 30 days             |
+| PM-JAY / Ayushman Bharat          | 15 days             |
+| Drug Quality Complaints           | 45 days             |
+| Doctor Misconduct                 | 60 days             |
+| Ambulance Service Delay           | 7 days              |
+| Medicine Shortage (Central)       | 15 days             |
+
+3. AYUSHMAN BHARAT (PM-JAY) SCHEME
+------------------------------------
+- Provides health insurance coverage of ₹5 lakh per family per year
+- Covers 3 days pre-hospitalisation and 15 days post-hospitalisation expenses
+- Over 25,000 empanelled hospitals across India
+- Grievances about denied cashless treatment: Call 14555 immediately
+- Hospital cannot refuse an eligible PM-JAY beneficiary (criminal offence if denied)
+- Verify hospital empanelment at pmjay.gov.in
+
+4. DRUG QUALITY & PRICING COMPLAINTS
+--------------------------------------
+- Overcharging: Drugs under price control cannot exceed NPPA-set maximum retail price (MRP)
+  Report to National Pharmaceutical Pricing Authority (NPPA): nppa.gov.in
+- Substandard drugs: Report to CDSCO at cdsco.gov.in or state Drug Controller
+- Spurious/counterfeit drugs: Emergency report to CDSCO; police FIR recommended
+
+5. DOCTOR & HOSPITAL MISCONDUCT
+---------------------------------
+- Medical negligence: File complaint with Medical Council of India (MCI) or State Medical Council
+- Criminal negligence: File FIR at police station + MCI complaint
+- Private hospital overcharging: Complaint to state government's health department
+- Consumer forum cases applicable for deficiency of medical services
+
+6. AMBULANCE SERVICE (NATIONAL AMBULANCE SERVICE — 108)
+---------------------------------------------------------
+- Dial 108 for emergency ambulance (free service)
+- Response time target: Urban areas 8 minutes, Rural areas 20 minutes
+- Delayed response: Complaint on pgportal.gov.in or National Health Mission state unit
+- Ambulance operators cannot refuse service based on location or patient condition
+
+7. MENTAL HEALTH
+-----------------
+- National Mental Health Helpline: iCall — 9152987821
+- Vandrevala Foundation: 1860-2662-345 (24/7)
+- NIMHANS: nimhans.ac.in
+- Mental health care is a RIGHT under the Mental Healthcare Act 2017
+
+8. ESCALATION PATH
+--------------------
+Step 1: Hospital's internal grievance cell / Medical Superintendent
+Step 2: Chief Medical Officer (CMO) of the district
+Step 3: State Health Department / Director of Health Services
+Step 4: Ministry of Health (Central hospitals) via pgportal.gov.in
+Step 5: National Human Rights Commission (NHRC) for rights violations
+Step 6: Consumer Court / Civil Court for compensation
