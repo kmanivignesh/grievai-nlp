@@ -275,6 +275,10 @@ test_audio.*
 # ─── Keep Main README ────────────────────────────────────────
 !README.md
 
+# ─── Keep Essential Documentation (Created with user approval) ─────
+!TASK_COMPLETION_SUMMARY.md
+!Application/RAGAS_INTEGRATION_STATUS.md
+
 # ─── Exclude Generated HTML Docs ────────────────────────────
 docs/_build/
 docs/.doctrees/

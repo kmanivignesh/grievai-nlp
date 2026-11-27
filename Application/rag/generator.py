@@ -93,11 +93,11 @@ DEPT_DISPLAY = {
 # Gemini via OpenAI-compatible endpoint (no new library needed)
 # Model names must include the "models/" prefix for this endpoint
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-GEMINI_MODEL    = "models/gemini-3.8-flash"
+GEMINI_MODEL    = "gemini-3.8-flash"
 
 # Groq via OpenAI-compatible endpoint (no new library needed)
 GROQ_BASE_URL   = "https://api.groq.com/openai/v1"
-GROQ_MODEL      = "llama-3.3-70b-versatile"   # best free model on Groq
+GROQ_MODEL      = "openai/gpt-oss-120b"   # best free model on Groq
 
 OPENAI_MODEL    = "gpt-3.5-turbo"
 
@@ -371,68 +371,125 @@ def draft_response(
     )
 
     # ── 3. Try providers in priority order ───────────────────────────────────
-    draft      = None
-    provider   = "template"
+
+    # ==========================================
+    # PROVIDER SELECTION WITH DEBUG LOGGING
+    # ==========================================
+
+    draft = None
+    provider = "template"
     model_used = "rule-based-template"
 
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    groq_key   = os.environ.get("GROQ_API_KEY",   "").strip()
-    openai_key = os.environ.get("OPENAI_API_KEY",  "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
 
-    # ── Provider 1: Gemini ───────────────────────────────────────────────────
-    if gemini_key:
-        print(f"[Generator] Calling Gemini ({GEMINI_MODEL})...")
+    provider_mode = os.environ.get("LLM_PROVIDER", "auto").strip().lower()
+
+    if provider_mode not in ("auto", "gemini", "groq"):
+        provider_mode = "auto"
+
+    print("\n========== LLM PROVIDER DEBUG ==========")
+    print("Provider mode:", provider_mode)
+    print("Gemini key available:", bool(gemini_key))
+    print("Groq key available:", bool(groq_key))
+    print("OpenAI key available:", bool(openai_key))
+
+
+    # ------------------------------------------
+    # 1. GEMINI
+    # ------------------------------------------
+
+    if provider_mode in ("auto", "gemini") and gemini_key:
+
+        print(f"\n[Generator] Attempting Gemini: {GEMINI_MODEL}")
+
         draft = _call_llm(
-            messages = messages,
-            api_key  = gemini_key,
-            base_url = GEMINI_BASE_URL,
-            model    = GEMINI_MODEL,
-            retries  = retries,
+            messages=messages,
+            api_key=gemini_key,
+            base_url=GEMINI_BASE_URL,
+            model=GEMINI_MODEL,
+            retries=retries,
         )
+
         if draft:
-            provider   = "gemini"
+            provider = "gemini"
             model_used = GEMINI_MODEL
-            print(f"[Generator] Gemini response received ({len(draft.split())} words).")
+            print("[Generator] GEMINI SUCCESS")
+        else:
+            print("[Generator] GEMINI FAILED - No response received")
 
-    # ── Provider 2: Groq ─────────────────────────────────────────────────────
-    if not draft and groq_key:
-        print(f"[Generator] Falling back to Groq ({GROQ_MODEL})...")
+
+    # ------------------------------------------
+    # 2. GROQ
+    # ------------------------------------------
+
+    if (
+        not draft
+        and provider_mode in ("auto", "groq")
+        and groq_key
+    ):
+
+        print(f"\n[Generator] Attempting Groq: {GROQ_MODEL}")
+
         draft = _call_llm(
-            messages = messages,
-            api_key  = groq_key,
-            base_url = GROQ_BASE_URL,
-            model    = GROQ_MODEL,
-            retries  = retries,
+            messages=messages,
+            api_key=groq_key,
+            base_url=GROQ_BASE_URL,
+            model=GROQ_MODEL,
+            retries=retries,
         )
+
         if draft:
-            provider   = "groq"
+            provider = "groq"
             model_used = GROQ_MODEL
-            print(f"[Generator] Groq response received ({len(draft.split())} words).")
+            print("[Generator] GROQ SUCCESS")
+        else:
+            print("[Generator] GROQ FAILED - No response received")
 
-    # ── Provider 3: OpenAI ───────────────────────────────────────────────────
-    if not draft and openai_key:
-        print(f"[Generator] Falling back to OpenAI ({OPENAI_MODEL})...")
+
+    # ------------------------------------------
+    # 3. OPENAI FALLBACK (AUTO MODE ONLY)
+    # ------------------------------------------
+
+    if not draft and provider_mode == "auto" and openai_key:
+
+        print(f"\n[Generator] Attempting OpenAI: {OPENAI_MODEL}")
+
         draft = _call_llm(
-            messages = messages,
-            api_key  = openai_key,
-            base_url = None,
-            model    = OPENAI_MODEL,
-            retries  = retries,
+            messages=messages,
+            api_key=openai_key,
+            base_url=None,
+            model=OPENAI_MODEL,
+            retries=retries,
         )
-        if draft:
-            provider   = "openai"
-            model_used = OPENAI_MODEL
-            print(f"[Generator] OpenAI response received ({len(draft.split())} words).")
 
-    # ── Provider 4: Template fallback ────────────────────────────────────────
+        if draft:
+            provider = "openai"
+            model_used = OPENAI_MODEL
+            print("[Generator] OPENAI SUCCESS")
+
+
+    # ------------------------------------------
+    # 4. TEMPLATE FALLBACK
+    # ------------------------------------------
+
     if not draft:
-        print(f"[Generator] All LLM providers failed or unavailable — using template fallback.")
+
+        print("\n[Generator] All selected LLM providers failed.")
+        print("[Generator] Using template fallback.")
+
         draft = _template_response(
-            department   = department,
-            context      = context,
-            priority     = priority,
-            citizen_name = citizen_name,
+            department=department,
+            context=context,
+            priority=priority,
+            citizen_name=citizen_name,
         )
+
+    print("\n========== FINAL PROVIDER ==========")
+    print("Provider used:", provider)
+    print("Model used:", model_used)
+    print("====================================\n")
 
     # ── 4. Faithfulness check ────────────────────────────────────────────────
     faithful, faith_note = _check_faithfulness(draft, context_text)

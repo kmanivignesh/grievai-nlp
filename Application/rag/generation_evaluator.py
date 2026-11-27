@@ -11,10 +11,19 @@ Metrics implemented:
   5. Faithfulness       — Hallucination detection (already implemented)
   6. Context Utilization— % of retrieved chunks cited in response
   7. Response Length    — Word count compliance (150-200 words)
+  
+  RAGAS Metrics (industry-standard, requires OpenAI API):
+  8. RAGAS Faithfulness      — LLM-judge faithfulness check
+  9. RAGAS Answer Relevancy  — LLM-judge relevancy check
+  10. RAGAS Context Precision — Retrieval quality (relevant docs ranked first)
+  11. RAGAS Context Recall    — Ground truth coverage by retrieved context
 
 Usage:
     # Evaluate a single response
     python rag/generation_evaluator.py --complaint "Train delayed 4 hours" --dept RailMinIndia
+    
+    # Evaluate with RAGAS metrics (requires OPENAI_API_KEY in .env)
+    python rag/generation_evaluator.py --complaint "..." --dept RBI --use-ragas
     
     # Batch evaluate test set
     python rag/generation_evaluator.py --test-file test_cases.json --output results.csv
@@ -68,6 +77,12 @@ class EvaluationMetrics:
     # Reference-based metrics (if reference available)
     bleu_score: Optional[float] = None          # 0-1
     rouge_l_score: Optional[float] = None       # 0-1
+    
+    # RAGAS metrics (require OpenAI API key)
+    ragas_faithfulness: Optional[float] = None      # 0-1
+    ragas_answer_relevancy: Optional[float] = None  # 0-1
+    ragas_context_precision: Optional[float] = None # 0-1
+    ragas_context_recall: Optional[float] = None    # 0-1
     
     # Human evaluation placeholder
     human_rating: Optional[int] = None          # 1-5
@@ -189,6 +204,83 @@ def compute_rouge(response: str, reference: str) -> Optional[float]:
         return None
 
 
+# ── RAGAS Metrics ────────────────────────────────────────────────────────────
+
+def compute_ragas_metrics(
+    complaint_text: str,
+    response: str,
+    context_chunks: List[Dict],
+    reference_response: Optional[str] = None,
+) -> Dict[str, Optional[float]]:
+    """
+    Compute RAGAS metrics using LLM-as-judge evaluation.
+    Requires: ragas library + OpenAI API key in environment.
+    
+    Returns:
+        Dict with keys: faithfulness, answer_relevancy, context_precision, context_recall
+    """
+    try:
+        from ragas import evaluate
+        from ragas.metrics import (
+            faithfulness,
+            answer_relevancy,
+            context_precision,
+            context_recall,
+        )
+        from datasets import Dataset
+        
+        # Prepare data in RAGAS format
+        contexts = [chunk.get("text", "") for chunk in context_chunks]
+        
+        data = {
+            "question": [complaint_text],
+            "answer": [response],
+            "contexts": [contexts],
+            "ground_truth": [reference_response if reference_response else response]
+        }
+        
+        dataset = Dataset.from_dict(data)
+        
+        # Evaluate with all RAGAS metrics
+        print("[Evaluator] Running RAGAS evaluation (requires OpenAI API)...")
+        result = evaluate(
+            dataset,
+            metrics=[
+                faithfulness,
+                answer_relevancy,
+                context_precision,
+                context_recall,
+            ],
+        )
+        
+        return {
+            "faithfulness": result.get("faithfulness", None),
+            "answer_relevancy": result.get("answer_relevancy", None),
+            "context_precision": result.get("context_precision", None),
+            "context_recall": result.get("context_recall", None),
+        }
+        
+    except ImportError as e:
+        print(f"[Evaluator] RAGAS requires additional libraries.")
+        print(f"            Install with: pip install ragas datasets")
+        print(f"            Error: {e}")
+        return {
+            "faithfulness": None,
+            "answer_relevancy": None,
+            "context_precision": None,
+            "context_recall": None,
+        }
+    except Exception as e:
+        print(f"[Evaluator] RAGAS evaluation failed: {e}")
+        print(f"            Make sure OPENAI_API_KEY is set in .env file")
+        return {
+            "faithfulness": None,
+            "answer_relevancy": None,
+            "context_precision": None,
+            "context_recall": None,
+        }
+
+
 # ── Main evaluator ───────────────────────────────────────────────────────────
 
 def evaluate_response(
@@ -196,9 +288,17 @@ def evaluate_response(
     department: str,
     priority: str = "Medium",
     reference_response: Optional[str] = None,
+    use_ragas: bool = False,
 ) -> EvaluationMetrics:
     """
     Generate a response using the RAG pipeline and evaluate it.
+    
+    Args:
+        complaint_text: The user complaint
+        department: Department to route to
+        priority: Priority level (Low/Medium/High)
+        reference_response: Ground truth response for comparison
+        use_ragas: Whether to compute RAGAS metrics (requires OpenAI API)
     """
     # Generate response
     result = draft_response(
@@ -240,12 +340,25 @@ def evaluate_response(
         metrics.rouge_l_score = compute_rouge(response, reference_response)
         metrics.bertscore_f1 = compute_bertscore(response, reference_response)
     
+    # RAGAS metrics (optional, requires API key)
+    if use_ragas:
+        ragas_results = compute_ragas_metrics(
+            complaint_text=complaint_text,
+            response=response,
+            context_chunks=all_chunks,
+            reference_response=reference_response,
+        )
+        metrics.ragas_faithfulness = ragas_results["faithfulness"]
+        metrics.ragas_answer_relevancy = ragas_results["answer_relevancy"]
+        metrics.ragas_context_precision = ragas_results["context_precision"]
+        metrics.ragas_context_recall = ragas_results["context_recall"]
+    
     return metrics
 
 
 # ── Batch evaluation ─────────────────────────────────────────────────────────
 
-def evaluate_test_set(test_file: str, output_file: str):
+def evaluate_test_set(test_file: str, output_file: str, use_ragas: bool = False):
     """
     Evaluate multiple test cases from a JSON file.
     
@@ -274,6 +387,7 @@ def evaluate_test_set(test_file: str, output_file: str):
             department=case["department"],
             priority=case.get("priority", "Medium"),
             reference_response=case.get("reference_response"),
+            use_ragas=use_ragas,
         )
         
         results.append(asdict(metrics))
@@ -317,6 +431,25 @@ def evaluate_test_set(test_file: str, output_file: str):
         avg_rouge = sum(r["rouge_l_score"] or 0 for r in results) / len([r for r in results if r["rouge_l_score"]])
         print(f"  Avg ROUGE-L score   : {avg_rouge:.3f}")
     
+    # RAGAS metrics summary
+    if use_ragas:
+        print("\n  RAGAS METRICS:")
+        if any(r["ragas_faithfulness"] for r in results):
+            avg_ragas_faith = sum(r["ragas_faithfulness"] or 0 for r in results) / len([r for r in results if r["ragas_faithfulness"]])
+            print(f"  Avg RAGAS faithfulness    : {avg_ragas_faith:.3f}")
+        
+        if any(r["ragas_answer_relevancy"] for r in results):
+            avg_ragas_rel = sum(r["ragas_answer_relevancy"] or 0 for r in results) / len([r for r in results if r["ragas_answer_relevancy"]])
+            print(f"  Avg RAGAS answer relevancy: {avg_ragas_rel:.3f}")
+        
+        if any(r["ragas_context_precision"] for r in results):
+            avg_ragas_prec = sum(r["ragas_context_precision"] or 0 for r in results) / len([r for r in results if r["ragas_context_precision"]])
+            print(f"  Avg RAGAS context precision: {avg_ragas_prec:.3f}")
+        
+        if any(r["ragas_context_recall"] for r in results):
+            avg_ragas_rec = sum(r["ragas_context_recall"] or 0 for r in results) / len([r for r in results if r["ragas_context_recall"]])
+            print(f"  Avg RAGAS context recall  : {avg_ragas_rec:.3f}")
+    
     print("=" * 70)
 
 
@@ -329,6 +462,7 @@ def main():
     parser.add_argument("--complaint", type=str, help="Single complaint to evaluate")
     parser.add_argument("--dept", type=str, help="Department (required if --complaint used)")
     parser.add_argument("--priority", type=str, default="Medium", choices=["Low", "Medium", "High"])
+    parser.add_argument("--use-ragas", action="store_true", help="Compute RAGAS metrics (requires OpenAI API)")
     parser.add_argument("--test-file", type=str, help="JSON file with test cases")
     parser.add_argument("--output", type=str, default="evaluation_results.csv", 
                         help="Output CSV file for batch evaluation")
@@ -336,7 +470,7 @@ def main():
     
     if args.test_file:
         # Batch evaluation
-        evaluate_test_set(args.test_file, args.output)
+        evaluate_test_set(args.test_file, args.output, use_ragas=args.use_ragas)
     
     elif args.complaint and args.dept:
         # Single evaluation
@@ -344,7 +478,12 @@ def main():
         print("  SINGLE COMPLAINT EVALUATION")
         print("=" * 70)
         
-        metrics = evaluate_response(args.complaint, args.dept, args.priority)
+        metrics = evaluate_response(
+            args.complaint, 
+            args.dept, 
+            args.priority,
+            use_ragas=args.use_ragas
+        )
         
         print("\n" + "=" * 70)
         print("  RESULTS")
@@ -357,6 +496,19 @@ def main():
         print(f"  Context used      : {metrics.context_utilization:.1%}" if metrics.context_utilization else "  (not computed)")
         print(f"  Policy chunks     : {metrics.num_policy_chunks}")
         print(f"  Similar cases     : {metrics.num_similar_cases}")
+        
+        # RAGAS metrics if computed
+        if args.use_ragas:
+            print("\n  RAGAS METRICS:")
+            if metrics.ragas_faithfulness is not None:
+                print(f"  Faithfulness      : {metrics.ragas_faithfulness:.3f}")
+            if metrics.ragas_answer_relevancy is not None:
+                print(f"  Answer Relevancy  : {metrics.ragas_answer_relevancy:.3f}")
+            if metrics.ragas_context_precision is not None:
+                print(f"  Context Precision : {metrics.ragas_context_precision:.3f}")
+            if metrics.ragas_context_recall is not None:
+                print(f"  Context Recall    : {metrics.ragas_context_recall:.3f}")
+        
         print("=" * 70)
         print("\nGENERATED RESPONSE:")
         print("-" * 70)

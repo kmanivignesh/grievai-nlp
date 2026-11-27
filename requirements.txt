@@ -20,6 +20,11 @@ accelerate>=0.20.0
 sentencepiece>=0.1.99
 tokenizers>=0.13.0
 
+# RAG Evaluation
+ragas>=0.1.0
+rouge-score>=0.1.2
+bert-score>=0.3.13
+
 # Utilities
 tqdm>=4.65.0
 joblib>=1.2.0
